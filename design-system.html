@@ -15,99 +15,101 @@
   <link rel="stylesheet" href="assets/css/register.css">
   <link rel="stylesheet" href="assets/css/partner.css">
   <style>
+    @layer components {
     /* Documentation chrome only (ds- prefix) — never used by the site */
-    .ds { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; background: var(--surface-sunken); }
-    .ds-side { position: sticky; top: 0; z-index: 10; display: flex; gap: var(--sp-8); overflow-x: auto; padding: var(--sp-12) var(--sp-16); background: var(--white); border-bottom: 1px solid var(--border); }
+    .ds { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; background: var(--color-surface-sunken); }
+    .ds-side { position: sticky; top: 0; z-index: 10; display: flex; gap: var(--spacing-2); overflow-x: auto; padding: var(--spacing-3) var(--spacing-4); background: var(--color-white); border-bottom: 1px solid var(--color-border); }
     .ds-side__brand { display: none; }
-    .ds-side a { flex: none; padding: 6px 12px; border-radius: var(--r-pill); font-size: var(--fs-sm); font-weight: 600; color: var(--gray-600); transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease; }
-    .ds-side a:hover { background: var(--gray-100); color: var(--navy-800); }
-    .ds-side a.is-active { background: var(--blue-50); color: var(--blue-600); }
-    .ds-main { min-width: 0; padding: var(--sp-40) var(--sp-16) var(--sp-96); }
-    .ds-wrap { max-width: 1080px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-80); }
-    .ds-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-32); scroll-margin-top: 72px; }
-    .ds-sec__head { display: grid; gap: var(--sp-8); max-width: 720px; }
-    .ds-sec__head p { color: var(--gray-600); }
-    .ds-sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--sp-16); }
+    .ds-side a { flex: none; padding: 6px 12px; border-radius: var(--radius-pill); font-size: var(--text-sm); font-weight: 600; color: var(--color-gray-600); transition: background-color var(--dur-hover) ease, color var(--dur-hover) ease; }
+    .ds-side a:hover { background: var(--color-gray-100); color: var(--color-navy-800); }
+    .ds-side a.is-active { background: var(--color-blue-50); color: var(--color-blue-600); }
+    .ds-main { min-width: 0; padding: var(--spacing-10) var(--spacing-4) var(--spacing-24); }
+    .ds-wrap { max-width: 1080px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-20); }
+    .ds-sec { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-8); scroll-margin-top: 72px; }
+    .ds-sec__head { display: grid; gap: var(--spacing-2); max-width: 720px; }
+    .ds-sec__head p { color: var(--color-gray-600); }
+    .ds-sub { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--spacing-4); }
     .ds-box { min-width: 0; }
-    .ds-sub > h3 { font-size: var(--fs-h4); color: var(--navy-800); }
-    .ds-sub > p { font-size: var(--fs-sm); color: var(--gray-600); max-width: 720px; }
-    .ds-box { padding: var(--sp-24); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--white); }
-    .ds-box--sunken { background: var(--surface-sunken); }
-    .ds-box--navy { background: var(--navy-900); border-color: var(--navy-900); }
-    .ds-row { display: flex; flex-wrap: wrap; gap: var(--sp-16); align-items: center; }
-    .ds-grid { display: grid; gap: var(--sp-16); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .ds-sub > h3 { font-size: var(--text-h4); color: var(--color-navy-800); }
+    .ds-sub > p { font-size: var(--text-sm); color: var(--color-gray-600); max-width: 720px; }
+    .ds-box { padding: var(--spacing-6); border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-white); }
+    .ds-box--sunken { background: var(--color-surface-sunken); }
+    .ds-box--navy { background: var(--color-navy-900); border-color: var(--color-navy-900); }
+    .ds-row { display: flex; flex-wrap: wrap; gap: var(--spacing-4); align-items: center; }
+    .ds-grid { display: grid; gap: var(--spacing-4); grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
     .ds-grid--wide { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
     code, .ds-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-    .ds-code { padding: 1px 6px; border-radius: var(--r-xs); background: var(--gray-100); color: var(--navy-700); white-space: nowrap; }
-    .ds-cap { font-size: var(--fs-mini); color: var(--gray-500); }
+    .ds-code { padding: 1px 6px; border-radius: var(--radius-xs); background: var(--color-gray-100); color: var(--color-navy-700); white-space: nowrap; }
+    .ds-cap { font-size: var(--text-xs); color: var(--color-gray-500); }
     .ds-show.lp-burger { display: grid; }  /* burger is mobile-only on the site; force it visible for the docs */
     .ds-sw__meta code { overflow-wrap: anywhere; }
 
     /* Hero */
-    .ds-hero { display: grid; gap: var(--sp-16); padding: var(--sp-40); border-radius: var(--r-lg); background: var(--navy-900); color: var(--navy-50); overflow: hidden; position: relative; }
+    .ds-hero { display: grid; gap: var(--spacing-4); padding: var(--spacing-10); border-radius: var(--radius-lg); background: var(--color-navy-900); color: var(--color-navy-50); overflow: hidden; position: relative; }
     .ds-hero::after { content: ""; position: absolute; right: -80px; top: -80px; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(78,127,255,.5), transparent 70%); }
-    .ds-hero h1 { color: var(--white); }
+    .ds-hero h1 { color: var(--color-white); }
     .ds-hero p { max-width: 640px; color: rgba(232,233,242,.8); }
-    .ds-stats { display: flex; flex-wrap: wrap; gap: var(--sp-32); margin-top: var(--sp-8); position: relative; z-index: 1; }
-    .ds-stats b { display: block; font-size: var(--fs-h3); color: var(--white); }
-    .ds-stats span { font-size: var(--fs-mini); color: rgba(232,233,242,.7); }
+    .ds-stats { display: flex; flex-wrap: wrap; gap: var(--spacing-8); margin-top: var(--spacing-2); position: relative; z-index: 1; }
+    .ds-stats b { display: block; font-size: var(--text-h3); color: var(--color-white); }
+    .ds-stats span { font-size: var(--text-xs); color: rgba(232,233,242,.7); }
 
     /* Swatch */
-    .ds-sw { overflow: hidden; border: 1px solid var(--border); border-radius: var(--r-sm); background: var(--white); }
+    .ds-sw { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-white); }
     .ds-sw__chip { height: 72px; background: var(--c); }
     .ds-sw__meta { display: grid; gap: 2px; padding: 10px 12px; }
-    .ds-sw__meta b { font-size: var(--fs-sm); color: var(--gray-900); }
-    .ds-sw__meta span { font-size: 11px; color: var(--gray-500); }
-    .ds-sw__meta code { font-size: 11px; color: var(--gray-600); }
+    .ds-sw__meta b { font-size: var(--text-sm); color: var(--color-gray-900); }
+    .ds-sw__meta span { font-size: 11px; color: var(--color-gray-500); }
+    .ds-sw__meta code { font-size: 11px; color: var(--color-gray-600); }
 
     /* Type */
-    .ds-type { display: grid; grid-template-columns: 160px 1fr; gap: var(--sp-16); align-items: baseline; padding-block: var(--sp-16); border-bottom: 1px solid var(--gray-100); }
+    .ds-type { display: grid; grid-template-columns: 160px 1fr; gap: var(--spacing-4); align-items: baseline; padding-block: var(--spacing-4); border-bottom: 1px solid var(--color-gray-100); }
     .ds-type:last-child { border-bottom: 0; }
     .ds-type__meta { display: grid; gap: 2px; }
-    .ds-type__meta b { font-size: var(--fs-sm); color: var(--navy-800); }
+    .ds-type__meta b { font-size: var(--text-sm); color: var(--color-navy-800); }
 
     /* Spacing / radius / shadow */
-    .ds-space { display: grid; grid-template-columns: 72px 1fr; gap: var(--sp-12); align-items: center; font-size: var(--fs-sm); }
-    .ds-space i { display: block; height: 12px; width: var(--w); border-radius: 2px; background: var(--blue-500); }
-    .ds-rad { display: grid; place-items: center; height: 88px; background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: var(--r); color: var(--navy-800); font-size: var(--fs-sm); font-weight: 600; }
-    .ds-sh { display: grid; place-items: center; height: 104px; border-radius: var(--r-md); background: var(--white); box-shadow: var(--s); font-size: var(--fs-sm); font-weight: 600; color: var(--navy-800); transition: box-shadow var(--dur-card) var(--ease-in-out), translate var(--dur-card) var(--ease-in-out); }
-    .ds-sh--hover:hover { box-shadow: var(--sh-card-hover); translate: 0 -8px; }
+    .ds-space { display: grid; grid-template-columns: 96px 1fr; gap: var(--spacing-3); align-items: center; font-size: var(--text-sm); }
+    .ds-space i { display: block; height: 12px; width: var(--w); border-radius: 2px; background: var(--color-blue-500); }
+    .ds-rad { display: grid; place-items: center; height: 88px; background: var(--color-blue-50); border: 1px solid var(--color-blue-100); border-radius: var(--r); color: var(--color-navy-800); font-size: var(--text-sm); font-weight: 600; }
+    .ds-sh { display: grid; place-items: center; height: 104px; border-radius: var(--radius-md); background: var(--color-white); box-shadow: var(--s); font-size: var(--text-sm); font-weight: 600; color: var(--color-navy-800); transition: box-shadow var(--dur-card) var(--ease-in-out), translate var(--dur-card) var(--ease-in-out); }
+    .ds-sh--hover:hover { box-shadow: var(--shadow-card-hover); translate: 0 -8px; }
 
     /* Motion */
-    .ds-ease { display: grid; gap: var(--sp-8); }
-    .ds-ease__track { position: relative; height: 36px; border-radius: var(--r-pill); background: var(--gray-100); }
-    .ds-ease__dot { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--blue-500); transition: left 1.2s var(--e); }
+    .ds-ease { display: grid; gap: var(--spacing-2); }
+    .ds-ease__track { position: relative; height: 36px; border-radius: var(--radius-pill); background: var(--color-gray-100); }
+    .ds-ease__dot { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--color-blue-500); transition: left 1.2s var(--e); }
     .ds-ease.is-play .ds-ease__dot { left: calc(100% - 32px); }
-    .ds-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
-    .ds-table th, .ds-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--gray-100); }
-    .ds-table th { font-size: var(--fs-mini); letter-spacing: .06em; text-transform: uppercase; color: var(--gray-500); background: var(--gray-50); }
-    .ds-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--white); }
-    .ds-status { display: inline-flex; padding: 2px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .ds-status--done { background: var(--green-50); color: var(--green-600); }
-    .ds-status--todo { background: var(--amber-50); color: var(--amber-700); }
-    .ds-status--keep { background: var(--gray-100); color: var(--gray-600); }
+    .ds-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+    .ds-table th, .ds-table td { padding: 10px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-gray-100); }
+    .ds-table th { font-size: var(--text-xs); letter-spacing: .06em; text-transform: uppercase; color: var(--color-gray-500); background: var(--color-gray-50); }
+    .ds-table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-white); }
+    .ds-status { display: inline-flex; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .ds-status--done { background: var(--color-green-50); color: var(--color-green-600); }
+    .ds-status--todo { background: var(--color-amber-50); color: var(--color-amber-700); }
+    .ds-status--keep { background: var(--color-gray-100); color: var(--color-gray-600); }
 
     /* Demo wrappers for components that are scoped to a page section */
-    .ds-demo-steps { display: grid; gap: var(--sp-24); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); padding: var(--sp-24) var(--sp-8); list-style: none; margin: 0; }
-    .ds-demo-posts { display: grid; gap: var(--sp-24); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .ds-pagemap { display: grid; gap: var(--sp-16); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-    .ds-pagemap article { display: grid; gap: var(--sp-8); align-content: start; }
-    .ds-pagemap h3 { font-size: var(--fs-base); color: var(--navy-800); }
-    .ds-pagemap ul { margin: 0; padding-left: 1.1em; font-size: var(--fs-sm); color: var(--gray-600); }
+    .ds-demo-steps { display: grid; gap: var(--spacing-6); grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); list-style: none; margin: 0; }
+    .ds-demo-posts { display: grid; gap: var(--spacing-6); grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .ds-pagemap { display: grid; gap: var(--spacing-4); grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+    .ds-pagemap article { display: grid; gap: var(--spacing-2); align-content: start; }
+    .ds-pagemap h3 { font-size: var(--text-base); color: var(--color-navy-800); }
+    .ds-pagemap ul { margin: 0; padding-left: 1.1em; font-size: var(--text-sm); color: var(--color-gray-600); }
     .ds-pagemap li + li { margin-top: 4px; }
 
     @media (min-width: 1024px) {
       .ds { grid-template-columns: 232px minmax(0, 1fr); }
-      .ds-side { flex-direction: column; height: 100vh; padding: var(--sp-24) var(--sp-16); border-bottom: 0; border-right: 1px solid var(--border); overflow-y: auto; }
-      .ds-side__brand { display: grid; gap: 4px; margin-bottom: var(--sp-16); padding: 0 12px; }
+      .ds-side { flex-direction: column; height: 100vh; padding: var(--spacing-6) var(--spacing-4); border-bottom: 0; border-right: 1px solid var(--color-border); overflow-y: auto; }
+      .ds-side__brand { display: grid; gap: 4px; margin-bottom: var(--spacing-4); padding: 0 12px; }
       .ds-side__brand img { width: 140px; }
-      .ds-side a { border-radius: var(--r-sm); }
-      .ds-main { padding: var(--sp-60) var(--sp-48) var(--sp-120); }
+      .ds-side a { border-radius: var(--radius-sm); }
+      .ds-main { padding: var(--spacing-15) var(--spacing-12) var(--spacing-30); }
       .ds-sec { scroll-margin-top: 32px; }
     }
     @media (max-width: 640px) {
-      .ds-type { grid-template-columns: 1fr; gap: var(--sp-4); }
-      .ds-hero { padding: var(--sp-24); }
+      .ds-type { grid-template-columns: 1fr; gap: var(--spacing-1); }
+      .ds-hero { padding: var(--spacing-6); }
+    }
     }
   </style>
 </head>
@@ -152,9 +154,9 @@
           </div>
         </div>
         <div class="ds-grid ds-grid--wide">
-          <div class="ds-box"><h3 class="lp-h4">Nền tảng</h3><p class="lp-small" style="margin-top:8px;color:var(--gray-600)">Token theo TCP design system (Inter, thang spacing / radius / shadow) + màu thương hiệu ETA lấy từ biến Figma “Redesign”.</p></div>
-          <div class="ds-box"><h3 class="lp-h4">Quy ước</h3><p class="lp-small" style="margin-top:8px;color:var(--gray-600)">Class tiền tố <code>lp-</code>, BEM (<code>block__elem--mod</code>), trạng thái <code>is-*</code>, hành vi JS qua <code>data-*</code>. Không viết cứng mã màu trong component — luôn dùng <code>var(--token)</code>.</p></div>
-          <div class="ds-box"><h3 class="lp-h4">Cấu trúc file</h3><p class="lp-small" style="margin-top:8px;color:var(--gray-600)"><code>main.css</code>: token · reset · typography · layout · component dùng chung · motion. <code>home / partner / blog / register.css</code>: chỉ section riêng của trang.</p></div>
+          <div class="ds-box"><h3 class="lp-h4">Nền tảng</h3><p class="lp-small" style="margin-top:8px;color:var(--color-gray-600)">Token theo TCP design system (Inter, thang spacing / radius / shadow) + màu thương hiệu ETA lấy từ biến Figma “Redesign”.</p></div>
+          <div class="ds-box"><h3 class="lp-h4">Quy ước</h3><p class="lp-small" style="margin-top:8px;color:var(--color-gray-600)">Class tiền tố <code>lp-</code>, BEM (<code>block__elem--mod</code>), trạng thái <code>is-*</code>, hành vi JS qua <code>data-*</code>. Không viết cứng mã màu trong component — luôn dùng <code>var(--token)</code>.</p></div>
+          <div class="ds-box"><h3 class="lp-h4">Cấu trúc file</h3><p class="lp-small" style="margin-top:8px;color:var(--color-gray-600)"><code>main.css</code>: token · reset · typography · layout · component dùng chung · motion. <code>home / partner / blog / register.css</code>: chỉ section riêng của trang.</p></div>
         </div>
       </section>
 
@@ -165,28 +167,28 @@
           <h2 class="lp-h2">Màu sắc</h2>
           <p>Navy cho tiêu đề và mặt nền đậm, xanh dương là màu hành động, cam là điểm nhấn (dùng tiết kiệm). Giá trị HEX đọc trực tiếp từ CSS.</p>
         </div>
-        <div class="ds-sub"><h3>Brand — Navy</h3><div class="ds-grid" data-swatches="navy-900:Footer, nền đậm|navy-800:Tiêu đề (heading)|navy-700:|navy-500:Tiêu đề phụ|navy-450:Hero points (Figma)|navy-50:Chữ trên nền navy"></div></div>
-        <div class="ds-sub"><h3>Brand — Blue (hành động)</h3><div class="ds-grid" data-swatches="blue-700:Hover nút, badge text|blue-600:Nút chính, link, focus|blue-550:Timeline “đang diễn ra”|blue-500:Icon disc, tag, minh họa|blue-100:Viền nhạt, rail|blue-50:Nền nhạt, nav pill"></div></div>
-        <div class="ds-sub"><h3>Accent — Orange &amp; Amber</h3><div class="ds-grid" data-swatches="orange-700:Chữ trên nền cam nhạt|orange-600:Hover nút cam|orange-500:Điểm nhấn, giai đoạn 1, TOP 100|orange-200:Quầng nền form|orange-100:Badge cam|orange-50:Ghi chú modal|amber-800:Chữ ghi chú|amber-700:Icon callout|amber-50:Callout, card mục tiêu"></div></div>
-        <div class="ds-sub"><h3>Secondary — Indigo</h3><p>Chỉ dùng cho nút phụ (<code>.lp-btn--secondary</code>) và mũi tên phân trang, theo Figma.</p><div class="ds-grid" data-swatches="indigo-900:Chữ nút phụ|indigo-100:Hover nút phụ|indigo-50:Nền nút phụ"></div></div>
-        <div class="ds-sub"><h3>Neutral — Gray &amp; Slate</h3><div class="ds-grid" data-swatches="gray-900:|gray-800:Chữ thân (thay #000)|gray-600:Chữ phụ|gray-500:Muted, meta|slate-500:Timeline label|slate-400:Timeline date|gray-400:Placeholder|gray-300:Viền hover|gray-200:Viền (border)|gray-100:Nền hover|gray-50:|white:Surface"></div></div>
-        <div class="ds-sub"><h3>Trạng thái</h3><div class="ds-grid" data-swatches="red-700:Hover nút xóa|red-600:Lỗi (chữ), nút xóa|red-500:Dấu * bắt buộc, viền lỗi|red-300:Viền lỗi nền tối|red-200:Chữ lỗi nền tối|red-50:Nền lỗi|red-25:Nền ô nhập lỗi|green-600:Thành công|green-500:Chấm “đang mở”|green-200:|green-50:Nền đã sao chép"></div></div>
+        <div class="ds-sub"><h3>Brand — Navy</h3><div class="ds-grid" data-swatches="color-navy-900:Footer, nền đậm|color-navy-800:Tiêu đề (heading)|color-navy-700:|color-navy-500:Tiêu đề phụ|color-navy-450:Hero points (Figma)|color-navy-50:Chữ trên nền navy"></div></div>
+        <div class="ds-sub"><h3>Brand — Blue (hành động)</h3><div class="ds-grid" data-swatches="color-blue-700:Hover nút, badge text|color-blue-600:Nút chính, link, focus|color-blue-550:Timeline “đang diễn ra”|color-blue-500:Icon disc, tag, minh họa|color-blue-100:Viền nhạt, rail|color-blue-50:Nền nhạt, nav pill"></div></div>
+        <div class="ds-sub"><h3>Accent — Orange &amp; Amber</h3><div class="ds-grid" data-swatches="color-orange-700:Chữ trên nền cam nhạt|color-orange-600:Hover nút cam|color-orange-500:Điểm nhấn, giai đoạn 1, TOP 100|color-orange-200:Quầng nền form|color-orange-100:Badge cam|color-orange-50:Ghi chú modal|color-amber-800:Chữ ghi chú|color-amber-700:Icon callout|color-amber-50:Callout, card mục tiêu"></div></div>
+        <div class="ds-sub"><h3>Secondary — Indigo</h3><p>Chỉ dùng cho nút phụ (<code>.lp-btn--secondary</code>) và mũi tên phân trang, theo Figma.</p><div class="ds-grid" data-swatches="color-indigo-900:Chữ nút phụ|color-indigo-100:Hover nút phụ|color-indigo-50:Nền nút phụ"></div></div>
+        <div class="ds-sub"><h3>Neutral — Gray &amp; Slate</h3><div class="ds-grid" data-swatches="color-gray-900:|color-gray-800:Chữ thân (thay #000)|color-gray-600:Chữ phụ|color-gray-500:Muted, meta|color-slate-500:Timeline label|color-slate-400:Timeline date|color-gray-400:Placeholder|color-gray-300:Viền hover|color-gray-200:Viền (border)|color-gray-100:Nền hover|color-gray-50:|color-white:Surface"></div></div>
+        <div class="ds-sub"><h3>Trạng thái</h3><div class="ds-grid" data-swatches="color-red-700:Hover nút xóa|color-red-600:Lỗi (chữ), nút xóa|color-red-500:Dấu * bắt buộc, viền lỗi|color-red-300:Viền lỗi nền tối|color-red-200:Chữ lỗi nền tối|color-red-50:Nền lỗi|color-red-25:Nền ô nhập lỗi|color-green-600:Thành công|color-green-500:Chấm “đang mở”|color-green-200:|color-green-50:Nền đã sao chép"></div></div>
         <div class="ds-sub"><h3>Tag từ khóa (Lộ trình)</h3><p>6 sắc xanh, lặp vòng theo thứ tự <code>nth-child(6n+k)</code>.</p>
           <div class="ds-box"><div class="lp-phase__tags" style="border-top:0;padding-top:0"><span>Tag 1</span><span>Tag 2</span><span>Tag 3</span><span>Tag 4</span><span>Tag 5</span><span>Tag 6</span></div></div>
         </div>
         <div class="ds-sub"><h3>Trên nền tối &amp; lớp trong suốt</h3><p>Không viết <code>rgba()</code> trong component. Độ trong suốt tạo bằng <code>color-mix(in srgb, var(--token) N%, transparent)</code> hoặc dùng token có sẵn dưới đây.</p>
           <div class="ds-box ds-box--navy" style="display:grid;gap:16px">
-            <div class="ds-grid" data-swatches="on-dark:Chữ chính trên navy|on-dark-muted:Thân bài trên navy (80%)|on-dark-subtle:Meta, chú thích (60%)|on-dark-line:Viền, đường kẻ (16%)|on-dark-fill:Nền chip/nút trên navy (12%)|glass:Nút kính mờ (88%)|overlay:Backdrop modal (45%)"></div>
+            <div class="ds-grid" data-swatches="color-on-dark:Chữ chính trên navy|color-on-dark-muted:Thân bài trên navy (80%)|color-on-dark-subtle:Meta, chú thích (60%)|color-on-dark-line:Viền, đường kẻ (16%)|color-on-dark-fill:Nền chip/nút trên navy (12%)|color-glass:Nút kính mờ (88%)|color-overlay:Backdrop modal (45%)"></div>
           </div>
         </div>
         <div class="ds-sub"><h3>Semantic</h3><p>Component nên dùng token semantic trước, token màu thô sau.</p>
           <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Token</th><th>Trỏ tới</th><th>Dùng cho</th></tr></thead><tbody>
-            <tr><td><code>--heading</code></td><td><code>--navy-800</code></td><td>H1–H4</td></tr>
-            <tr><td><code>--text</code> / <code>--text-muted</code></td><td><code>--gray-800</code> / <code>--gray-500</code></td><td>Thân bài / meta</td></tr>
-            <tr><td><code>--primary</code> · <code>--focus</code></td><td><code>--blue-600</code></td><td>Nút chính, link, outline focus</td></tr>
-            <tr><td><code>--surface</code> / <code>--surface-sunken</code></td><td>white / #f7f8fc</td><td>Card / nền trang</td></tr>
-            <tr><td><code>--surface-article</code></td><td>#fbfcfe</td><td>Nền trang Blog chi tiết</td></tr>
-            <tr><td><code>--border</code></td><td><code>--gray-200</code></td><td>Viền, đường phân cách</td></tr>
+            <tr><td><code>--color-heading</code></td><td><code>--color-navy-800</code></td><td>H1–H4</td></tr>
+            <tr><td><code>--color-text</code> / <code>--color-text-muted</code></td><td><code>--color-gray-800</code> / <code>--color-gray-500</code></td><td>Thân bài / meta</td></tr>
+            <tr><td><code>--color-primary</code> · <code>--color-focus</code></td><td><code>--color-blue-600</code></td><td>Nút chính, link, outline focus</td></tr>
+            <tr><td><code>--color-surface</code> / <code>--color-surface-sunken</code></td><td>white / #f7f8fc</td><td>Card / nền trang</td></tr>
+            <tr><td><code>--color-surface-article</code></td><td>#fbfcfe</td><td>Nền trang Blog chi tiết</td></tr>
+            <tr><td><code>--color-border</code></td><td><code>--color-gray-200</code></td><td>Viền, đường phân cách</td></tr>
           </tbody></table></div>
         </div>
       </section>
@@ -196,24 +198,24 @@
         <div class="ds-sec__head">
           <span class="lp-eyebrow">02 · Foundation</span>
           <h2 class="lp-h2">Typography</h2>
-          <p>Inter variable, tự host trong <code>assets/fonts</code> (2 file woff2: Latin + tiếng Việt, ~58 KB, preload), weight 400–800. Tiêu đề trang dùng chung <code>--fs-h1</code> trên mọi trang; kích thước tiêu đề co giãn theo viewport bằng <code>clamp()</code>.</p>
+          <p>Inter variable, tự host trong <code>assets/fonts</code> (2 file woff2: Latin + tiếng Việt, ~58 KB, preload), weight 400–800. Tiêu đề trang dùng chung <code>--text-h1</code> trên mọi trang; kích thước tiêu đề co giãn theo viewport bằng <code>clamp()</code>.</p>
         </div>
         <div class="ds-box">
-          <div class="ds-type"><div class="ds-type__meta"><b>Display</b><span class="ds-cap">--fs-display · 48→120 · 700</span></div><p class="lp-display" style="font-size:clamp(2.5rem,1rem+5vw,5rem)">Thực nghiệm</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>H1 · tiêu đề trang</b><span class="ds-cap">--fs-h1 · 32→52 · 700</span></div><p class="lp-h1">Blog ETA</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>H2 · tiêu đề section</b><span class="ds-cap">--fs-h2 · 24→30 · 700 · mọi trang</span></div><p class="lp-h2">Quyền lợi dành cho sinh viên</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>H3</b><span class="ds-cap">--fs-h3 · 24 · 700</span></div><p class="lp-h3">Lộ trình 3 giai đoạn</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>H4 · tiêu đề card</b><span class="ds-cap">--fs-h4 · 20 · 700</span></div><p class="lp-h4">Chứng nhận 60h thực nghiệm</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Statement</b><span class="ds-cap">--fs-statement · 18→22 · 700</span></div><p style="font-size:var(--fs-statement);font-weight:700;line-height:1.4;color:var(--navy-500)">Chương trình đào tạo theo phương pháp On-the-job learning</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Lead</b><span class="ds-cap">--fs-lead · 16→20 · 1.55</span></div><p class="lp-lead">Chương trình thực nghiệm 2–4 tuần tại Top 100 doanh nghiệp Việt Nam.</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Body</b><span class="ds-cap">--fs-base · 16 / 1.6</span></div><p class="lp-body">Sinh viên trải nghiệm môi trường làm việc thực tế, tham gia trực tiếp vào dự án và nhận đánh giá từ Supervisors.</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Prose</b><span class="ds-cap">--fs-prose · 17 / 1.75 · bài viết</span></div><p style="font-size:var(--fs-prose);line-height:1.75">Thân bài Blog chi tiết đọc thoải mái hơn ở 17px.</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Small</b><span class="ds-cap">--fs-sm · 14 / 22</span></div><p class="lp-small">Nút, nav, mô tả card, label form.</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Mini</b><span class="ds-cap">--fs-mini · 12 / 16</span></div><p class="lp-mini">Meta bài viết, hint, eyebrow.</p></div>
-          <div class="ds-type"><div class="ds-type__meta"><b>Micro</b><span class="ds-cap">--fs-micro · 10 / 12 · 700</span></div><p style="font-size:var(--fs-micro);font-weight:700;letter-spacing:.015em;text-transform:uppercase">Tag từ khóa, nhãn countdown</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Display</b><span class="ds-cap">--text-display · 48→120 · 700</span></div><p class="lp-display" style="font-size:clamp(2.5rem,1rem+5vw,5rem)">Thực nghiệm</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>H1 · tiêu đề trang</b><span class="ds-cap">--text-h1 · 32→52 · 700</span></div><p class="lp-h1">Blog ETA</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>H2 · tiêu đề section</b><span class="ds-cap">--text-h2 · 24→30 · 700 · mọi trang</span></div><p class="lp-h2">Quyền lợi dành cho sinh viên</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>H3</b><span class="ds-cap">--text-h3 · 24 · 700</span></div><p class="lp-h3">Lộ trình 3 giai đoạn</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>H4 · tiêu đề card</b><span class="ds-cap">--text-h4 · 20 · 700</span></div><p class="lp-h4">Chứng nhận 60h thực nghiệm</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Statement</b><span class="ds-cap">--text-statement · 18→22 · 700</span></div><p style="font-size:var(--text-statement);font-weight:700;line-height:1.4;color:var(--color-navy-500)">Chương trình đào tạo theo phương pháp On-the-job learning</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Lead</b><span class="ds-cap">--text-lead · 16→20 · 1.55</span></div><p class="lp-lead">Chương trình thực nghiệm 2–4 tuần tại Top 100 doanh nghiệp Việt Nam.</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Body</b><span class="ds-cap">--text-base · 16 / 1.6</span></div><p class="lp-body">Sinh viên trải nghiệm môi trường làm việc thực tế, tham gia trực tiếp vào dự án và nhận đánh giá từ Supervisors.</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Prose</b><span class="ds-cap">--text-prose · 17 / 1.75 · bài viết</span></div><p style="font-size:var(--text-prose);line-height:1.75">Thân bài Blog chi tiết đọc thoải mái hơn ở 17px.</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Small</b><span class="ds-cap">--text-sm · 14 / 22</span></div><p class="lp-small">Nút, nav, mô tả card, label form.</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Mini</b><span class="ds-cap">--text-xs · 12 / 16</span></div><p class="lp-mini">Meta bài viết, hint, eyebrow.</p></div>
+          <div class="ds-type"><div class="ds-type__meta"><b>Micro</b><span class="ds-cap">--text-2xs · 10 / 12 · 700</span></div><p style="font-size:var(--text-2xs);font-weight:700;letter-spacing:.015em;text-transform:uppercase">Tag từ khóa, nhãn countdown</p></div>
           <div class="ds-type"><div class="ds-type__meta"><b>Accent</b><span class="ds-cap">.lp-accent · cam</span></div><p class="lp-h3">Từ <span class="lp-accent">khóa nhấn</span> trong tiêu đề</p></div>
         </div>
-        <p class="ds-cap">Token chuyên dụng khác: <code>--fs-chip</code> (chip hero 12→16), <code>--fs-pill</code> (0.8em, pill trong tiêu đề), <code>--fs-menu</code> (menu mobile 36→56), <code>--fs-numeral</code> / <code>--fs-numeral-lg</code> (số đếm ngược 28 / 36), <code>--fs-glyph</code> (dấu ngoặc kép trang trí 56).</p>
+        <p class="ds-cap">Token chuyên dụng khác: <code>--text-chip</code> (chip hero 12→16), <code>--text-pill</code> (0.8em, pill trong tiêu đề), <code>--text-menu</code> (menu mobile 36→56), <code>--text-numeral</code> / <code>--text-numeral-lg</code> (số đếm ngược 28 / 36), <code>--text-glyph</code> (dấu ngoặc kép trang trí 56).</p>
         <p class="ds-cap">Quy tắc: tiêu đề <code>text-wrap: balance</code>, đoạn văn <code>text-wrap: pretty</code>; số liệu, ngày tháng dùng <code>tabular-nums</code>. Tiêu đề trang chỉ một màu navy (không tô cam một phần).</p>
       </section>
 
@@ -228,14 +230,14 @@
           <div class="ds-box" style="display:grid;gap:10px" data-spaces="4,8,12,16,20,24,32,40,48,60,80,96,120"></div>
           <div class="ds-box">
             <div class="ds-table-wrap" style="border:0"><table class="ds-table"><tbody>
-              <tr><td><code>--max</code> / <code>--max-narrow</code></td><td>1248px / 1100px — chiều rộng nội dung</td></tr>
-              <tr><td><code>--hero-top</code></td><td>header + 60px — padding trên của hero mọi trang</td></tr>
-              <tr><td><code>--gutter</code></td><td>16 → 96px</td></tr>
-              <tr><td><code>--section-y</code></td><td>64 → 128px — padding trên/dưới section</td></tr>
-              <tr><td><code>--header-h</code></td><td>72px (thu nhỏ: 56px)</td></tr>
+              <tr><td><code>--container-content</code> / <code>--container-narrow</code></td><td>1248px / 1100px — chiều rộng nội dung</td></tr>
+              <tr><td><code>--spacing-hero-top</code></td><td>header + 60px — padding trên của hero mọi trang</td></tr>
+              <tr><td><code>--spacing-gutter</code></td><td>16 → 96px</td></tr>
+              <tr><td><code>--spacing-section</code></td><td>64 → 128px — padding trên/dưới section</td></tr>
+              <tr><td><code>--spacing-header</code></td><td>72px (thu nhỏ: 56px)</td></tr>
               <tr><td>Breakpoint</td><td>768px (tablet) · 1024px (desktop)</td></tr>
               <tr><td>Card padding</td><td>24px (card nhỏ) · 24–40px (panel)</td></tr>
-              <tr><td>Quy tắc</td><td>Mọi gap / padding / margin dùng <code>--sp-*</code>. Ngoại lệ: tinh chỉnh quang học 1–3px, giá trị âm, và 2 vị trí bố cục theo Figma (khoảng chừa la bàn 230px, card tuần 4 lệch −68px).</td></tr>
+              <tr><td>Quy tắc</td><td>Mọi gap / padding / margin dùng <code>--spacing-*</code>. Ngoại lệ: tinh chỉnh quang học 1–3px, giá trị âm, và 2 vị trí bố cục theo Figma (khoảng chừa la bàn 230px, card tuần 4 lệch −68px).</td></tr>
             </tbody></table></div>
           </div>
         </div>
@@ -248,14 +250,14 @@
           <h2 class="lp-h2">Bo góc</h2>
         </div>
         <div class="ds-grid">
-          <div class="ds-rad" style="--r:var(--r-xs)">xs · 4</div>
-          <div class="ds-rad" style="--r:var(--r-sm)">sm · 8<br><span class="ds-cap">button, input</span></div>
-          <div class="ds-rad" style="--r:var(--r-ui)">ui · 12<br><span class="ds-cap">radio card, icon box, burger</span></div>
-          <div class="ds-rad" style="--r:var(--r-md)">md · 16<br><span class="ds-cap">card nhỏ, ảnh</span></div>
-          <div class="ds-rad" style="--r:var(--r-lg)">lg · 24<br><span class="ds-cap">card lớn, panel, header</span></div>
-          <div class="ds-rad" style="--r:var(--r-xl)">xl · 28</div>
-          <div class="ds-rad" style="--r:var(--r-2xl)">2xl · 40<br><span class="ds-cap">newsletter</span></div>
-          <div class="ds-rad" style="--r:var(--r-pill)">pill<br><span class="ds-cap">badge, chip</span></div>
+          <div class="ds-rad" style="--r:var(--radius-xs)">xs · 4</div>
+          <div class="ds-rad" style="--r:var(--radius-sm)">sm · 8<br><span class="ds-cap">button, input</span></div>
+          <div class="ds-rad" style="--r:var(--radius-ui)">ui · 12<br><span class="ds-cap">radio card, icon box, burger</span></div>
+          <div class="ds-rad" style="--r:var(--radius-md)">md · 16<br><span class="ds-cap">card nhỏ, ảnh</span></div>
+          <div class="ds-rad" style="--r:var(--radius-lg)">lg · 24<br><span class="ds-cap">card lớn, panel, header</span></div>
+          <div class="ds-rad" style="--r:var(--radius-xl)">xl · 28</div>
+          <div class="ds-rad" style="--r:var(--radius-2xl)">2xl · 40<br><span class="ds-cap">newsletter</span></div>
+          <div class="ds-rad" style="--r:var(--radius-pill)">pill<br><span class="ds-cap">badge, chip</span></div>
         </div>
       </section>
 
@@ -264,37 +266,37 @@
         <div class="ds-sec__head">
           <span class="lp-eyebrow">05 · Foundation</span>
           <h2 class="lp-h2">Đổ bóng</h2>
-          <p>Bóng nhuộm navy (rgba 10,13,74), không dùng đen thuần. Mọi card trên toàn site dùng một cặp thống nhất: <code>--sh-card</code> khi nghỉ, <code>--sh-card-hover</code> khi hover (rê chuột vào 2 ô cuối).</p>
+          <p>Bóng nhuộm navy (rgba 10,13,74), không dùng đen thuần. Mọi card trên toàn site dùng một cặp thống nhất: <code>--shadow-card</code> khi nghỉ, <code>--shadow-card-hover</code> khi hover (rê chuột vào 2 ô cuối).</p>
         </div>
         <div class="ds-grid">
-          <div class="ds-sh" style="--s:var(--sh-xs)">xs</div>
-          <div class="ds-sh" style="--s:var(--sh-sm)">sm</div>
-          <div class="ds-sh" style="--s:var(--sh-md)">md</div>
-          <div class="ds-sh" style="--s:var(--sh-lg)">lg</div>
-          <div class="ds-sh" style="--s:var(--sh-xl)">xl</div>
-          <div class="ds-sh ds-sh--hover" style="--s:var(--sh-card)">card → hover</div>
-          <div class="ds-sh" style="--s:var(--sh-btn-hover)">btn-hover</div>
-          <div class="ds-sh" style="--s:var(--glow-blue)">glow-blue</div>
-          <div class="ds-sh" style="--s:var(--glow-orange)">glow-orange</div>
-          <div class="ds-sh" style="--s:var(--glow-orange-lg)">glow-orange-lg</div>
-          <div class="ds-sh" style="--s:var(--ring-focus);border:1px solid var(--blue-600)">ring-focus</div>
-          <div class="ds-sh" style="--s:var(--ring-error);border:1px solid var(--red-500)">ring-error</div>
-          <div class="ds-sh" style="--s:var(--ring-on-dark);background:var(--navy-900);color:var(--white)">ring-on-dark</div>
+          <div class="ds-sh" style="--s:var(--shadow-xs)">xs</div>
+          <div class="ds-sh" style="--s:var(--shadow-sm)">sm</div>
+          <div class="ds-sh" style="--s:var(--shadow-md)">md</div>
+          <div class="ds-sh" style="--s:var(--shadow-lg)">lg</div>
+          <div class="ds-sh" style="--s:var(--shadow-xl)">xl</div>
+          <div class="ds-sh ds-sh--hover" style="--s:var(--shadow-card)">card → hover</div>
+          <div class="ds-sh" style="--s:var(--shadow-btn-hover)">btn-hover</div>
+          <div class="ds-sh" style="--s:var(--shadow-glow-blue)">glow-blue</div>
+          <div class="ds-sh" style="--s:var(--shadow-glow-orange)">glow-orange</div>
+          <div class="ds-sh" style="--s:var(--shadow-glow-orange-lg)">glow-orange-lg</div>
+          <div class="ds-sh" style="--s:var(--shadow-ring-focus);border:1px solid var(--color-blue-600)">ring-focus</div>
+          <div class="ds-sh" style="--s:var(--shadow-ring-error);border:1px solid var(--color-red-500)">ring-error</div>
+          <div class="ds-sh" style="--s:var(--shadow-ring-on-dark);background:var(--color-navy-900);color:var(--color-white)">ring-on-dark</div>
         </div>
         <div class="ds-sub"><h3>Dùng token nào cho đâu</h3><p>Không viết <code>box-shadow</code> / <code>drop-shadow</code> bằng giá trị thô — luôn dùng token dưới đây.</p>
           <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Token</th><th>Dùng cho</th></tr></thead><tbody>
-            <tr><td><code>--sh-card</code> (= md) → <code>--sh-card-hover</code> (= xl)</td><td>Mọi card nền trắng/màu: card giới thiệu, quyền lợi, lộ trình, bước, ảnh lịch khóa, lý do & lĩnh vực (Partner), form đối tác, form đăng ký, đếm ngược, “Cần hỗ trợ?”, ghi chú trạng thái đóng</td></tr>
-            <tr><td><code>--sh-xs</code></td><td>Ô nhập, trang hiện tại trong phân trang</td></tr>
-            <tr><td><code>--sh-sm</code></td><td>Header (đầy đủ), nút tròn nổi (mũi tên bài viết, nút carousel), thanh lọc Blog, testimonial đang chọn, badge “đang mở”, thẻ file CV</td></tr>
-            <tr><td><code>--sh-md</code></td><td>Header (thu nhỏ), nguyện vọng khi focus</td></tr>
-            <tr><td><code>--sh-lg</code></td><td>Menu thả xuống (ngôn ngữ)</td></tr>
-            <tr><td><code>--sh-xl</code></td><td>Modal, nguyện vọng đang kéo đổi thứ tự, thanh demo</td></tr>
-            <tr><td><code>--sh-btn-hover</code></td><td>Nút khi hover</td></tr>
-            <tr><td><code>--glow-blue</code> · <code>--glow-orange</code> · <code>--glow-orange-lg</code></td><td>Pill trong tiêu đề khi hover · tem “Sắp mở lại”</td></tr>
-            <tr><td><code>--ring-focus</code> · <code>--ring-error</code> · <code>--ring-on-dark</code></td><td>Ô nhập focus / lỗi, radio card đã chọn, bước hiện tại, vùng tải lên khi focus · input trên nền tối</td></tr>
-            <tr><td><code>--stroke-inset</code> · <code>--stroke-inset-active</code> · <code>--radio-on</code></td><td>Viền tròn radio & chấm stepper (chưa chọn / đã xong / đang chọn)</td></tr>
-            <tr><td><code>--pulse-*-from</code> → <code>--pulse-*-to</code></td><td>Keyframe chấm nhấp nháy: “đang diễn ra” (xanh), “đang mở đăng ký” (xanh lá)</td></tr>
-            <tr><td><code>--drop-sm</code></td><td><code>filter</code> cho chi tiết minh họa nổi (con trỏ chuột trên laptop)</td></tr>
+            <tr><td><code>--shadow-card</code> (= md) → <code>--shadow-card-hover</code> (= xl)</td><td>Mọi card nền trắng/màu: card giới thiệu, quyền lợi, lộ trình, bước, ảnh lịch khóa, lý do & lĩnh vực (Partner), form đối tác, form đăng ký, đếm ngược, “Cần hỗ trợ?”, ghi chú trạng thái đóng</td></tr>
+            <tr><td><code>--shadow-xs</code></td><td>Ô nhập, trang hiện tại trong phân trang</td></tr>
+            <tr><td><code>--shadow-sm</code></td><td>Header (đầy đủ), nút tròn nổi (mũi tên bài viết, nút carousel), thanh lọc Blog, testimonial đang chọn, badge “đang mở”, thẻ file CV</td></tr>
+            <tr><td><code>--shadow-md</code></td><td>Header (thu nhỏ), nguyện vọng khi focus</td></tr>
+            <tr><td><code>--shadow-lg</code></td><td>Menu thả xuống (ngôn ngữ)</td></tr>
+            <tr><td><code>--shadow-xl</code></td><td>Modal, nguyện vọng đang kéo đổi thứ tự, thanh demo</td></tr>
+            <tr><td><code>--shadow-btn-hover</code></td><td>Nút khi hover</td></tr>
+            <tr><td><code>--shadow-glow-blue</code> · <code>--shadow-glow-orange</code> · <code>--shadow-glow-orange-lg</code></td><td>Pill trong tiêu đề khi hover · tem “Sắp mở lại”</td></tr>
+            <tr><td><code>--shadow-ring-focus</code> · <code>--shadow-ring-error</code> · <code>--shadow-ring-on-dark</code></td><td>Ô nhập focus / lỗi, radio card đã chọn, bước hiện tại, vùng tải lên khi focus · input trên nền tối</td></tr>
+            <tr><td><code>--inset-shadow-stroke</code> · <code>--inset-shadow-stroke-active</code> · <code>--inset-shadow-radio</code></td><td>Viền tròn radio & chấm stepper (chưa chọn / đã xong / đang chọn)</td></tr>
+            <tr><td><code>--shadow-pulse-*-from</code> → <code>--shadow-pulse-*-to</code></td><td>Keyframe chấm nhấp nháy: “đang diễn ra” (xanh), “đang mở đăng ký” (xanh lá)</td></tr>
+            <tr><td><code>--drop-shadow-sm</code></td><td><code>filter</code> cho chi tiết minh họa nổi (con trỏ chuột trên laptop)</td></tr>
           </tbody></table></div>
         </div>
       </section>
@@ -362,7 +364,7 @@
           <span class="lp-icon-disc lp-icon-disc--navy"><svg class="lucide lucide-users-round" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span>
           <span class="lp-icon-disc lp-icon-disc--soft"><svg class="lucide lucide-calendar-days" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg></span>
           <span class="ds-box--navy" style="padding:8px;border-radius:50%"><span class="lp-icon-disc lp-icon-disc--white"><svg class="lucide lucide-compass" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/><circle cx="12" cy="12" r="10"/></svg></span></span>
-          <span class="ds-cap"><code>.lp-icon-disc</code> 52px · <code>--orange</code> · <code>--navy</code> · <code>--soft</code> · <code>--white</code></span>
+          <span class="ds-cap"><code>.lp-icon-disc</code> 52px · <code>--orange</code> · <code>--navy</code> · <code>--soft</code> · <code>--color-white</code></span>
         </div>
       </section>
 
@@ -371,7 +373,7 @@
         <div class="ds-sec__head">
           <span class="lp-eyebrow">08 · Component</span>
           <h2 class="lp-h2">Button &amp; Link</h2>
-          <p>Bo góc 8px, chữ 14px đậm. Hover: đổi nền + nhấc 1px trong 200ms. Nền nút chính <code>--blue-600</code> (chữ trắng 5.1:1, đạt WCAG AA), hover <code>--blue-700</code>. Mỗi màn hình chỉ một nút chính. Ghost: viền xám, chữ <code>--gray-600</code>. Danger: nền <code>--red-600</code> chữ trắng (4.8:1), chỉ cho thao tác xóa.</p>
+          <p>Bo góc 8px, chữ 14px đậm. Hover: đổi nền + nhấc 1px trong 200ms. Nền nút chính <code>--color-blue-600</code> (chữ trắng 5.1:1, đạt WCAG AA), hover <code>--color-blue-700</code>. Mỗi màn hình chỉ một nút chính. Ghost: viền xám, chữ <code>--color-gray-600</code>. Danger: nền <code>--color-red-600</code> chữ trắng (4.8:1), chỉ cho thao tác xóa.</p>
         </div>
         <div class="ds-sub"><h3>Biến thể</h3>
           <div class="ds-box ds-row">
@@ -408,7 +410,7 @@
         <div class="ds-grid ds-grid--wide">
           <div class="ds-box" style="display:grid;gap:12px;justify-items:start"><span class="ds-cap">Eyebrow — không có dấu gạch</span><span class="lp-eyebrow">Bản tin</span></div>
           <div class="ds-box" style="display:grid;gap:12px;justify-items:start"><span class="ds-cap">Badge</span><div class="ds-row" style="gap:8px"><span class="lp-badge">Câu chuyện</span><span class="lp-badge lp-badge--orange">Mới</span><span class="lp-badge lp-badge--live">Đang mở đăng ký</span><span class="lp-badge lp-badge--live lp-badge--closed">Đã đóng</span></div></div>
-          <div class="ds-box" style="display:grid;gap:12px;justify-items:start"><span class="ds-cap">Nhãn giai đoạn (Lộ trình)</span><span class="lp-phase" style="background:var(--phase);padding:8px;border-radius:var(--r-sm)"><span class="lp-phase__label">Giai đoạn 1</span></span></div>
+          <div class="ds-box" style="display:grid;gap:12px;justify-items:start"><span class="ds-cap">Nhãn giai đoạn (Lộ trình)</span><span class="lp-phase" style="background:var(--phase);padding:8px;border-radius:var(--radius-sm)"><span class="lp-phase__label">Giai đoạn 1</span></span></div>
           <div class="ds-box" style="display:grid;gap:12px"><span class="ds-cap">Pill nhấn trong tiêu đề — nghiêng nhẹ khi hover</span><p class="lp-about__lead" style="font-size:20px">Phương pháp <span class="lp-pill">ON-THE-JOB LEARNING</span> tại <span class="lp-pill lp-pill--orange">TOP 100</span></p></div>
         </div>
       </section>
@@ -418,7 +420,7 @@
         <div class="ds-sec__head">
           <span class="lp-eyebrow">10 · Component</span>
           <h2 class="lp-h2">Card</h2>
-          <p>Nền trắng, bo 16–24px, <code>--sh-card</code>. Card có tương tác nhấc 8px và chuyển sang <code>--sh-card-hover</code> trong 600ms.</p>
+          <p>Nền trắng, bo 16–24px, <code>--shadow-card</code>. Card có tương tác nhấc 8px và chuyển sang <code>--shadow-card-hover</code> trong 600ms.</p>
         </div>
         <div class="ds-sub"><h3>Card hướng dẫn (bước)</h3>
           <ul class="ds-demo-steps" role="list">
@@ -448,14 +450,14 @@
           <h2 class="lp-h2">Form</h2>
           <p>Theo TCP Input / Label / Field. Label luôn hiển thị, dấu * đỏ cho trường bắt buộc, lỗi hiện dưới trường bằng tiếng Việt kèm rung nhẹ.</p>
         </div>
-        <div class="ds-sub"><h3>Trạng thái ô nhập</h3><p>Bo góc <code>--r-sm</code> 8px giữ nguyên ở <b>mọi</b> trạng thái — focus chỉ đổi viền + thêm ring, không đổi hình dạng. Vòng focus toàn cục (<code>:focus-visible</code>) không được ghi đè <code>border-radius</code>.</p>
+        <div class="ds-sub"><h3>Trạng thái ô nhập</h3><p>Bo góc <code>--radius-sm</code> 8px giữ nguyên ở <b>mọi</b> trạng thái — focus chỉ đổi viền + thêm ring, không đổi hình dạng. Vòng focus toàn cục (<code>:focus-visible</code>) không được ghi đè <code>border-radius</code>.</p>
           <div class="ds-box ds-grid">
             <div class="lp-field"><span class="lp-label">Mặc định</span><input class="lp-input" placeholder="09xx xxx xxx" aria-label="Mặc định"></div>
-            <div class="lp-field"><span class="lp-label">Hover</span><input class="lp-input" style="border-color:var(--gray-300)" placeholder="09xx xxx xxx" aria-label="Hover"></div>
-            <div class="lp-field"><span class="lp-label">Focus</span><input class="lp-input" style="border-color:var(--blue-600);box-shadow:var(--ring-focus)" value="0901 234 567" aria-label="Focus"></div>
+            <div class="lp-field"><span class="lp-label">Hover</span><input class="lp-input" style="border-color:var(--color-gray-300)" placeholder="09xx xxx xxx" aria-label="Hover"></div>
+            <div class="lp-field"><span class="lp-label">Focus</span><input class="lp-input" style="border-color:var(--color-blue-600);box-shadow:var(--shadow-ring-focus)" value="0901 234 567" aria-label="Focus"></div>
             <div class="lp-field is-valid"><span class="lp-label">Hợp lệ</span><input class="lp-input" value="0901 234 567" aria-label="Hợp lệ"></div>
             <div class="lp-field is-invalid"><span class="lp-label">Lỗi</span><input class="lp-input" value="0901" aria-label="Lỗi"><p class="lp-error">Số điện thoại chưa đúng</p></div>
-            <div class="lp-field is-invalid"><span class="lp-label">Lỗi + focus</span><input class="lp-input" style="box-shadow:var(--ring-error)" value="0901" aria-label="Lỗi và focus"></div>
+            <div class="lp-field is-invalid"><span class="lp-label">Lỗi + focus</span><input class="lp-input" style="box-shadow:var(--shadow-ring-error)" value="0901" aria-label="Lỗi và focus"></div>
           </div>
         </div>
         <div class="ds-box" style="display:grid;gap:20px;max-width:640px">
@@ -482,7 +484,7 @@
             <div class="lp-drop"><div class="lp-drop__state"><div class="lp-file is-done"><span class="lp-file__icon">PDF</span><span class="lp-file__meta"><strong>CV-NguyenVanA.pdf</strong><span>35 KB · Tải lên thành công</span></span><svg class="lucide lucide-circle-check lp-file__ok" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></div><div class="lp-drop__actions"><button class="lp-btn lp-btn--sm lp-btn--danger" type="button"><span class="lp-btn__label"><span>Xóa</span></span></button><button class="lp-btn lp-btn--sm lp-btn--ghost" type="button"><span class="lp-btn__label"><span>Tải lên file khác</span></span></button></div></div></div>
           </div>
         </div>
-        <div class="lp-news" style="max-width:640px"><div><span class="lp-eyebrow lp-eyebrow--light">Bản tin</span><h3 class="lp-h2" style="font-size:var(--fs-h3);margin-top:8px">Input trên nền tối</h3></div><form onsubmit="return false"><div class="lp-field" style="flex:1 1 220px"><input class="lp-input" placeholder="Email của bạn"></div><button class="lp-btn" type="button"><span class="lp-btn__label"><span>Đăng ký</span></span></button></form></div>
+        <div class="lp-news" style="max-width:640px"><div><span class="lp-eyebrow lp-eyebrow--light">Bản tin</span><h3 class="lp-h2" style="font-size:var(--text-h3);margin-top:8px">Input trên nền tối</h3></div><form onsubmit="return false"><div class="lp-field" style="flex:1 1 220px"><input class="lp-input" placeholder="Email của bạn"></div><button class="lp-btn" type="button"><span class="lp-btn__label"><span>Đăng ký</span></span></button></form></div>
       </section>
 
       <!-- ===== Navigation ===== -->
@@ -528,7 +530,7 @@
           <button class="lp-burger ds-show" type="button" aria-label="Mở menu"><span class="lp-burger__lines"></span></button>
           <span class="ds-cap"><code>.lp-icon-btn</code> 44 · <code>--soft</code> · <code>.lp-lang__btn</code> · <code>.lp-modal__close</code> (xoay 90° khi hover) · <code>.lp-burger</code></span>
         </div>
-        <div class="ds-box ds-box--navy ds-row" style="color:var(--on-dark)">
+        <div class="ds-box ds-box--navy ds-row" style="color:var(--color-on-dark)">
           <div class="lp-footer__social" style="margin:0"><a href="#iconbtn" aria-label="Facebook"><svg class="lucide lucide-facebook" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="#iconbtn" aria-label="LinkedIn"><svg class="lucide lucide-linkedin" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a></div>
           <button class="lp-to-top" type="button">Về đầu trang <svg class="lucide lucide-arrow-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
           <div class="lp-dots"><button class="lp-dots__dot is-active" type="button" aria-label="Ảnh 1" aria-current="true"></button><button class="lp-dots__dot" type="button" aria-label="Ảnh 2"></button><button class="lp-dots__dot" type="button" aria-label="Ảnh 3"></button></div>
@@ -566,7 +568,7 @@
             <li class="lp-stepper__item is-current"><span class="lp-stepper__dot"><span class="lp-stepper__num">2</span><svg class="lucide lucide-check lp-stepper__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="lp-stepper__label">Đơn ứng tuyển</span></li>
             <li class="lp-stepper__item"><span class="lp-stepper__dot"><span class="lp-stepper__num">3</span><svg class="lucide lucide-check lp-stepper__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span class="lp-stepper__label">Tải lên CV</span></li>
           </ol></div>
-          <p class="ds-cap">Bước hiện tại: nền xanh + <code>--ring-focus</code>. Bước xong: nền xanh nhạt + dấu tích. Đường nối tô màu theo tiến độ.</p>
+          <p class="ds-cap">Bước hiện tại: nền xanh + <code>--shadow-ring-focus</code>. Bước xong: nền xanh nhạt + dấu tích. Đường nối tô màu theo tiến độ.</p>
         </div>
         <div class="ds-sub"><h3>Timeline (Lịch các khóa)</h3>
           <div class="ds-box" style="max-width:560px"><div class="lp-timeline"><div class="lp-timeline__rail" aria-hidden="true"></div><div class="lp-timeline__list">
@@ -576,14 +578,14 @@
           <p class="ds-cap">Chấm xanh gắn với nhãn “Đang diễn ra”, nhịp pulse 1.8s.</p>
         </div>
         <div class="ds-sub"><h3>Modal thành công</h3>
-          <div style="max-width:560px;border-radius:var(--r-lg);background:var(--white);box-shadow:var(--sh-xl)"><div class="lp-modal__body">
+          <div style="max-width:560px;border-radius:var(--radius-lg);background:var(--color-white);box-shadow:var(--shadow-xl)"><div class="lp-modal__body">
             <svg class="lp-modal__badge" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><path class="lp-badge-shape" fill="currentColor" d="M74.3047 32.5391L70.9742 30.0079C71.4072 28.4758 71.7735 27.1769 72.1066 26.0445C73.4388 21.5816 74.1715 19.117 72.3397 16.5857C70.5079 14.0545 68.01 13.9546 63.2806 13.8214H59.1507C58.5845 12.3559 58.1515 11.057 57.7519 9.95794C56.2198 5.5616 55.3539 3.29682 52.3564 2.16443C49.3589 1.03204 47.2606 2.63071 43.3972 5.29515L40.0666 7.59324L36.7361 5.36177C33.3056 2.66401 30.7744 0.998734 27.7435 1.9979C24.7127 2.99707 23.9134 5.32846 22.348 9.7581C21.9484 10.8572 21.4821 12.1561 20.9492 13.6549L16.6528 13.7881C11.99 13.7881 9.42548 13.9546 7.59367 16.4858C5.76186 19.0171 6.66112 21.4817 7.92673 25.9779C8.25978 27.1103 8.65945 28.4092 9.05912 29.9413L5.72856 32.4725C2.09825 35.2702 0 36.8355 0 39.9996C0 43.1636 2.03164 44.6957 5.72856 47.5266L9.05912 50.0579C8.65945 51.5899 8.25978 52.8888 7.92673 54.0212C6.5945 58.4842 5.86178 60.9488 7.69359 63.48C9.5254 66.0112 12.1232 66.0778 16.7527 66.2111H20.8493C21.4155 67.6765 21.8485 68.9754 22.2481 70.0745C23.8135 74.4708 24.6461 76.7356 27.6436 77.868C30.6411 79.0004 32.7394 77.4017 36.6028 74.7373L39.9334 72.4392L43.2639 74.6707C45.3182 76.4688 47.8536 77.6266 50.5579 78.0012C51.1584 77.995 51.7542 77.8938 52.3231 77.7015C55.3206 76.7356 56.1532 74.3709 57.7186 69.9413C58.1182 68.8422 58.5512 67.5433 59.1174 66.0778H63.2473C67.9101 66.0778 70.4746 65.9113 72.3064 63.3468C74.1382 60.7823 73.4388 58.3509 72.1066 53.888C71.7735 52.7556 71.3739 51.4567 70.9742 49.9246L74.3047 47.3934C77.9684 44.7623 79.9334 43.3301 79.9334 39.9996C79.9334 36.669 77.9684 35.3701 74.3047 32.5391Z"/><path class="lp-badge-tick" d="M34.5382 57.5181C34.0879 57.4992 33.6462 57.3891 33.2397 57.1944C32.8332 56.9998 32.4705 56.7247 32.1735 56.3858L22.3483 45.4282C21.7609 44.7657 21.4607 43.897 21.5138 43.0132C21.5669 42.1294 21.9689 41.3029 22.6314 40.7155C23.2939 40.1281 24.1626 39.8279 25.0464 39.881C25.9302 39.9341 26.7567 40.3361 27.3442 40.9986L34.738 49.3583L55.8204 28.842C56.1241 28.4983 56.4955 28.2211 56.9114 28.0276C57.3272 27.8341 57.7786 27.7286 58.2371 27.7177C58.6956 27.7068 59.1515 27.7908 59.576 27.9642C60.0006 28.1377 60.3848 28.397 60.7045 28.7259C61.0242 29.0548 61.2725 29.4462 61.4339 29.8755C61.5952 30.3048 61.6662 30.7629 61.6423 31.2209C61.6184 31.6789 61.5001 32.1271 61.295 32.5373C61.0898 32.9475 60.8021 33.3109 60.4499 33.6047L36.8695 56.6522C36.2334 57.2311 35.3979 57.5414 34.5382 57.5181Z"/></svg>
             <h3 class="lp-h3">Đăng ký thành công!</h3>
             <p class="lp-body">Đơn vị triển khai sẽ sớm gửi đến bạn thông tin chi tiết về lộ trình thực nghiệm.</p>
             <p class="lp-modal__note">Lưu ý: Hệ thống ghi nhận lần đăng ký mới nhất của bạn.</p>
             <a class="lp-btn" href="#feedback"><span class="lp-btn__label"><span>Về trang chủ</span></span></a>
           </div></div>
-          <p class="ds-cap">Mở: scale spring 500ms + backdrop <code>--overlay</code> mờ 6px · huy hiệu bật 700ms rồi xoay chậm · confetti. Đóng: 300ms.</p>
+          <p class="ds-cap">Mở: scale spring 500ms + backdrop <code>--color-overlay</code> mờ 6px · huy hiệu bật 700ms rồi xoay chậm · confetti. Đóng: 300ms.</p>
         </div>
       </section>
 
@@ -612,24 +614,24 @@
         </div>
         <div class="ds-table-wrap"><table class="ds-table"><thead><tr><th>Hạng mục</th><th>Phát hiện</th><th>Xử lý</th><th>Trạng thái</th></tr></thead><tbody>
           <tr><td>Màu viết cứng</td><td>~60 mã HEX nằm trực tiếp trong component</td><td>Thêm token mới và thay toàn bộ bằng <code>var()</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Token thiếu</td><td><code>--gray-400</code> được dùng nhưng chưa khai báo</td><td>Khai báo trong <code>:root</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Cỡ H2 giữa các trang</td><td>Home 24→30px, trang khác 28→44px</td><td><code>--fs-h2</code> = 24→30px (Figma) cho mọi trang; bỏ biến cục bộ <code>--h2</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Đổ bóng card</td><td>Partner, Blog, Form dùng sm/md/lg khác Home</td><td>Mọi card dùng <code>--sh-card</code>; card có hover nhấc 8px + <code>--sh-card-hover</code> trong 600ms ease-in-out</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Bo góc ngoài thang</td><td>2, 6, 10, 12, 14, 20, 21, 27, 500px</td><td>Thêm <code>--r-ui</code> 12px; 2/6→xs, 10/14→ui, 20/21→lg, 27/500→pill; input 12→8px cho khớp nút; không còn giá trị px nào</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Cỡ chữ ngoài thang</td><td>8, 10, 11, 12px viết cứng</td><td>Thêm <code>--fs-micro</code> 10px; 8/10→micro, 11/12→mini</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Token thiếu</td><td><code>--color-gray-400</code> được dùng nhưng chưa khai báo</td><td>Khai báo trong <code>:root</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Cỡ H2 giữa các trang</td><td>Home 24→30px, trang khác 28→44px</td><td><code>--text-h2</code> = 24→30px (Figma) cho mọi trang; bỏ biến cục bộ <code>--h2</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Đổ bóng card</td><td>Partner, Blog, Form dùng sm/md/lg khác Home</td><td>Mọi card dùng <code>--shadow-card</code>; card có hover nhấc 8px + <code>--shadow-card-hover</code> trong 600ms ease-in-out</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Bo góc ngoài thang</td><td>2, 6, 10, 12, 14, 20, 21, 27, 500px</td><td>Thêm <code>--radius-ui</code> 12px; 2/6→xs, 10/14→ui, 20/21→lg, 27/500→pill; input 12→8px cho khớp nút; không còn giá trị px nào</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Cỡ chữ ngoài thang</td><td>8, 10, 11, 12px viết cứng</td><td>Thêm <code>--text-2xs</code> 10px; 8/10→micro, 11/12→mini</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
           <tr><td>Thời lượng lẻ</td><td>~15 giá trị lẻ (250, 380, 420, 620, 800ms, 1–1.4s…)</td><td>Thang mới: 150 · 200 · 300 · 500 · 600 · 700 · 900 · 1200ms, tất cả qua token</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Tương phản nút</td><td>Nền <code>--blue-500</code> + chữ trắng ≈ 3.6:1</td><td>Nền nút chính → <code>--blue-600</code> (5.1:1), hover <code>--blue-700</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Chữ đen thuần</td><td><code>#000</code> ở 9 chỗ trên Home</td><td>Đổi sang <code>--gray-800</code> như thân bài</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Tương phản nút</td><td>Nền <code>--color-blue-500</code> + chữ trắng ≈ 3.6:1</td><td>Nền nút chính → <code>--color-blue-600</code> (5.1:1), hover <code>--color-blue-700</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Chữ đen thuần</td><td><code>#000</code> ở 9 chỗ trên Home</td><td>Đổi sang <code>--color-gray-800</code> như thân bài</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
           <tr><td>Component không dùng</td><td><code>.lp-marquee</code>, <code>.lp-cta-band</code>, <code>.lp-mark</code>, <code>data-scrub</code>, <code>data-hscroll</code>, <code>data-parallax</code>, <code>data-count</code>, <code>data-magnetic</code>, <code>data-tilt</code></td><td>Đã xóa CSS + 6 hàm JS trong <code>motion.js</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-<tr><td>Spacing viết cứng</td><td>~130 padding/gap/margin bằng px, nhiều giá trị ngoài thang (3, 6, 10, 11, 14, 18, 21, 28, 52, 68, 82…)</td><td>Làm tròn về thang <code>--sp-*</code> gần nhất; hero mọi trang dùng chung <code>--hero-top</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Màu bán trong suốt</td><td>~44 <code>rgba()</code> viết cứng</td><td>Token <code>--on-dark-*</code>, <code>--glass</code>, <code>--overlay</code>; phần trang trí dùng <code>color-mix()</code> với token màu — không còn <code>rgba()</code> nào</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Shadow viết cứng</td><td>15 shadow focus / glow</td><td>Token <code>--ring-focus</code>, <code>--ring-error</code>, <code>--ring-on-dark</code>, <code>--glow-*</code>, <code>--sh-btn-hover</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Mã màu còn sót</td><td><code>#8a5a00</code>, <code>#fee2e2</code>, <code>#fffafa</code></td><td>Token <code>--amber-800</code>, <code>--red-100</code>, <code>--red-25</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
-          <tr><td>Cỡ chữ lẻ</td><td>~12 giá trị rem/clamp riêng lẻ</td><td>Token <code>--fs-lead</code>, <code>--fs-prose</code>, <code>--fs-statement</code>, <code>--fs-chip</code>, <code>--fs-menu</code>, <code>--fs-numeral</code>…; tiêu đề trong bài và bài nổi bật dùng <code>--fs-h2</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+<tr><td>Spacing viết cứng</td><td>~130 padding/gap/margin bằng px, nhiều giá trị ngoài thang (3, 6, 10, 11, 14, 18, 21, 28, 52, 68, 82…)</td><td>Làm tròn về thang <code>--spacing-*</code> gần nhất; hero mọi trang dùng chung <code>--spacing-hero-top</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Màu bán trong suốt</td><td>~44 <code>rgba()</code> viết cứng</td><td>Token <code>--color-on-dark-*</code>, <code>--color-glass</code>, <code>--color-overlay</code>; phần trang trí dùng <code>color-mix()</code> với token màu — không còn <code>rgba()</code> nào</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Shadow viết cứng</td><td>15 shadow focus / glow</td><td>Token <code>--shadow-ring-focus</code>, <code>--shadow-ring-error</code>, <code>--shadow-ring-on-dark</code>, <code>--shadow-glow-*</code>, <code>--shadow-btn-hover</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Mã màu còn sót</td><td><code>#8a5a00</code>, <code>#fee2e2</code>, <code>#fffafa</code></td><td>Token <code>--color-amber-800</code>, <code>--color-red-100</code>, <code>--color-red-25</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
+          <tr><td>Cỡ chữ lẻ</td><td>~12 giá trị rem/clamp riêng lẻ</td><td>Token <code>--text-lead</code>, <code>--text-prose</code>, <code>--text-statement</code>, <code>--text-chip</code>, <code>--text-menu</code>, <code>--text-numeral</code>…; tiêu đề trong bài và bài nổi bật dùng <code>--text-h2</code></td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
           <tr><td>Style inline trong HTML</td><td>12 thuộc tính <code>style=""</code></td><td>Chuyển thành class (<code>--narrow</code>, <code>--row</code>, <code>--tight</code>, <code>--fast/--slow</code>, <code>.lp-flip</code>…)</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
           <tr><td>Design system thiếu mục</td><td>Chưa có carousel, video, testimonial, stepper, timeline, modal, nút icon</td><td>Đã bổ sung mục 13–15</td><td><span class="ds-status ds-status--done">Đã thực hiện</span></td></tr>
                     <tr><td>Header / footer lặp</td><td>Copy giống nhau ở 5 file HTML</td><td>Site tĩnh không có build step nên chưa tách; khi đưa lên CMS/framework tách thành partial <code>header</code> / <code>footer</code></td><td><span class="ds-status ds-status--todo">Lưu ý</span></td></tr>
-          <tr><td>Nút cam</td><td><code>.lp-btn--orange</code> chữ trắng trên <code>--orange-500</code> ≈ 3.4:1</td><td>Màu thương hiệu — nếu cần AA, dùng chữ 16px đậm hoặc nền <code>#c2410c</code></td><td><span class="ds-status ds-status--todo">Lưu ý</span></td></tr>
+          <tr><td>Nút cam</td><td><code>.lp-btn--orange</code> chữ trắng trên <code>--color-orange-500</code> ≈ 3.4:1</td><td>Màu thương hiệu — nếu cần AA, dùng chữ 16px đậm hoặc nền <code>#c2410c</code></td><td><span class="ds-status ds-status--todo">Lưu ý</span></td></tr>
           </tbody></table></div>
       </section>
 
@@ -650,14 +652,15 @@
   });
   // Spacing bars
   document.querySelectorAll("[data-spaces]").forEach((box) => {
-    box.innerHTML = box.dataset.spaces.split(",").map((n) => `<div class="ds-space"><code>--sp-${n}</code><i style="--w:${n}px"></i></div>`).join("");
+    box.innerHTML = box.dataset.spaces.split(",").map((n) => `<div class="ds-space"><code>--spacing-${n / 4}</code><i style="--w:${n}px"></i></div>`).join("");
   });
   // Token count (custom properties declared on :root in main.css)
   try {
     let n = 0;
     for (const sheet of document.styleSheets) {
       if (!sheet.href || !sheet.href.includes("main.css")) continue;
-      for (const rule of sheet.cssRules) if (rule.selectorText === ":root") n += [...rule.style].filter((p) => p.startsWith("--")).length;
+      // Tokens sit in @layer theme, so look one level down
+      for (const layer of sheet.cssRules) for (const rule of layer.cssRules || []) if (rule.selectorText === ":root") n += [...rule.style].filter((p) => p.startsWith("--")).length;
     }
     document.querySelector("[data-count-tokens]").textContent = n || "—";
   } catch (e) {}

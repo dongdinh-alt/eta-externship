@@ -69,7 +69,7 @@ stepper tự đổi 3 ↔ 2 bước ngay khi chọn.
 nút (bo góc 8px, `#3862e5` / `#eef2ff`), chữ hero dạng vector gốc, lộ trình 4 tuần bố trí như Figma
 (W1 W2 · tiêu đề / lịch · W3 W4, đường lượn nối các tuần). Chỉ bổ sung chuyển động, không đổi bố cục.
 
-Nút chính dùng nền `--blue-600` (`#3862e5`, chữ trắng 5.1:1 — đạt WCAG AA) thay cho `#4e7fff` của Figma (3.6:1).
+Nút chính dùng nền `--color-blue-600` (`#3862e5`, chữ trắng 5.1:1 — đạt WCAG AA) thay cho `#4e7fff` của Figma (3.6:1).
 Toàn bộ token, component và kết quả rà soát: xem `design-system.html`.
 
 Các trang khác:
@@ -111,6 +111,8 @@ site/
 └─ README.md
 ```
 
+- Token đặt tên theo Tailwind CSS v4 (site không cần cài Tailwind): `--color-*`, `--text-*`, `--spacing-*`, `--radius-*`, `--shadow-*`, `--container-*`, `--ease-*`. Số của spacing tính như Tailwind: `--spacing-4` = 16px (`p-4`). `--dur-*` là token riêng.
+- CSS nằm trong `@layer theme, base, components`. Đưa vào dự án Tailwind v4: chuyển nội dung `:root` trong `main.css` sang `@theme static { }`; utility class của dự án sẽ đè được class `lp-*`. Lưu ý `radius`, `shadow` theo thang TCP nên khác giá trị mặc định của Tailwind (ví dụ `rounded-md` = 16px).
 - Prefix class `lp-`; token theo TCP design system (Inter, thang spacing/radius/shadow TCP) + màu brand ETA từ biến Figma.
 - Icon: **Lucide 0.460.0** nhúng sẵn dạng SVG inline (không tải CDN).
 - Font: **Inter** variable tự host (`assets/fonts`, Latin + tiếng Việt, preload). Hero các trang hiển thị ngay, không chạy hiệu ứng xuất hiện (tối ưu FCP/LCP).

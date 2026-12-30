@@ -166,7 +166,7 @@ function burstConfetti(dialog) {
   const host = dialog.querySelector(".lp-confetti");
   if (!host || reducedMotion) return;
   host.innerHTML = "";
-  const colors = ["--blue-500", "--orange-500", "--navy-800", "--blue-100", "--amber-300"].map((t) => `var(${t})`);
+  const colors = ["--color-blue-500", "--color-orange-500", "--color-navy-800", "--color-blue-100", "--color-amber-300"].map((t) => `var(${t})`);
   for (let i = 0; i < 36; i++) {
     const p = document.createElement("i");
     const angle = Math.random() * Math.PI * 2;
