@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Externship Talent Accelerator — Thực nghiệm với doanh nghiệp</title>
+  <meta name="description" content="Externship Talent Accelerator (ETA): chương trình thực nghiệm 2–4 tuần tại Top 100 doanh nghiệp Việt Nam dành cho sinh viên từ năm 2.">
+  <meta name="theme-color" content="#0a0e49">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/img/hero-blob.svg" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/home.css">
+  <!-- Flag JS support before first paint so [data-reveal] content is only hidden when the animation script will run -->
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/js/bundle/main.js" defer></script>
+</head>
+<body class="lp-page">
+  <a class="lp-skip" href="#main">Bỏ qua tới nội dung</a>
+
+  <!-- ===== Header (shared) ===== -->
+  <header class="lp-header">
+    <div class="lp-header__bar">
+      <a class="lp-brand" href="index.html" aria-label="Externship Talent Accelerator — Trang chủ. Đơn vị triển khai: Talent Connect Plus và VOCO Center">
+        <img class="lp-brand__logo" src="assets/img/logo.svg" alt="" width="186" height="48">
+        <span class="lp-brand__by"><span>Đơn vị triển khai</span><img src="assets/img/logo-tcp-color.svg" alt="Talent Connect Plus" width="62" height="32"><img src="assets/img/logo-voco.svg" alt="VOCO Center" width="26" height="26"></span>
+      </a>
+      <nav class="lp-nav" aria-label="Điều hướng chính">
+        <ul class="lp-nav__list" role="list">
+          <li><a class="lp-nav__link" href="index.html" aria-current="page">Giới thiệu</a></li>
+          <li><a class="lp-nav__link" href="partner.html">Trở thành đối tác</a></li>
+          <li><a class="lp-nav__link" href="blog.html">Blog</a></li>
+          <li aria-hidden="true" class="lp-nav__pill"></li>
+        </ul>
+      </nav>
+      <div class="lp-header__actions">
+        <div class="lp-lang">
+          <button class="lp-lang__btn" type="button" aria-expanded="false" aria-haspopup="true" data-disclosure aria-label="VI – Ngôn ngữ: Tiếng Việt">VI <svg class="lucide lucide-chevron-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="lp-lang__menu">
+            <a href="index.html" aria-current="true" lang="vi">Tiếng Việt <span>VI</span></a>
+            <a href="#" lang="en">English <span>EN</span></a>
+          </div>
+        </div>
+        <a class="lp-btn lp-btn--sm lp-header__cta" href="register.html"><span class="lp-btn__label"><span>Đăng ký thực nghiệm</span></span></a>
+        <button class="lp-burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span class="lp-burger__lines"></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="lp-mobile-nav" id="mobile-nav">
+    <ul class="lp-mobile-nav__list" role="list">
+      <li><a href="index.html">Giới thiệu <small>01</small></a></li>
+      <li><a href="partner.html">Trở thành đối tác <small>02</small></a></li>
+      <li><a href="blog.html">Blog <small>03</small></a></li>
+    </ul>
+    <a class="lp-btn lp-btn--lg" href="register.html"><span class="lp-btn__label"><span>Đăng ký thực nghiệm</span></span><span class="lp-btn__icon"><svg class="lucide lucide-arrow-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+  </div>
+
+  <main id="main" class="lp-home">
+    <!-- ===== Hero (Figma 3172:3044) ===== -->
+    <section class="lp-hero" data-scene aria-labelledby="hero-title">
+      <div class="lp-container lp-hero__inner">
+        <div class="lp-hero__copy">
+          <div class="lp-hero__head">
+            <h1 class="lp-hero__title" id="hero-title">
+              <img src="assets/img/hero-title.svg" alt="Thực nghiệm với doanh nghiệp" width="440" height="126" fetchpriority="high">
+            </h1>
+            <p class="lp-hero__sub">Externship Talent Accelerator</p>
+          </div>
+          <ul class="lp-hero__points" role="list">
+            <li><svg class="lucide lucide-graduation-cap" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg><span>Chương trình dành cho sinh viên <strong>từ năm 2 trở lên</strong></span></li>
+            <li><svg class="lucide lucide-building-2" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg><span>Lộ trình thực nghiệm <strong>2-4 tuần</strong> tại <strong>Top 100 doanh nghiệp</strong> ở Việt Nam</span></li>
+          </ul>
+          <div class="lp-hero__actions">
+            <a class="lp-btn lp-btn--lg" href="register.html"><span class="lp-btn__label"><span>Đăng ký thực nghiệm</span></span></a>
+            <a class="lp-btn lp-btn--lg lp-btn--orange" href="partner.html"><span class="lp-btn__label"><span>Trở thành đối tác</span></span></a>
+          </div>
+        </div>
+        <div class="lp-hero__visual" aria-hidden="true">
+          <div class="lp-hero__blob"><img src="assets/img/hero-blob.svg" alt="" width="519" height="565" fetchpriority="high"></div>
+          <div class="lp-hero__art"><img src="assets/img/hero-art.svg" alt="" width="549" height="519"></div>
+          <div class="lp-hero__chip lp-hero__chip--1" data-depth="30"><span>THỬ NGHỀ</span></div>
+          <div class="lp-hero__chip lp-hero__chip--2" data-depth="-24"><span>PHÁT TRIỂN<br>KỸ NĂNG</span></div>
+          <div class="lp-hero__chip lp-hero__chip--3" data-depth="20"><span>XÂY DỰNG<br>NETWORK</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== About + Vision + Mission (3172:3139) ===== -->
+    <section class="lp-home__sec" data-reveal="section" aria-labelledby="about-title">
+      <div class="lp-container lp-container--col lp-about">
+        <div class="lp-about__col">
+          <article class="lp-about__intro" data-reveal="fly-left" style="--i:0">
+            <h2 class="lp-about__lead" id="about-title"><b>Externship Talent Accelerator</b>là chương trình đào tạo theo phương pháp <span class="lp-pill">ON-THE-JOB LEARNING</span> với các dự án thực tế từ <span class="lp-pill lp-pill--orange">TOP 100</span> Doanh nghiệp ở Việt Nam</h2>
+            <p>Externship là chương trình phối hợp đào tạo qua thực hành chính thức đầu tiên với doanh nghiệp, sinh viên có cơ hội trải nghiệm môi trường làm việc thực tế, tham gia trực tiếp vào các dự án, nhận đánh giá từ Supervisors tại doanh nghiệp, và mở rộng mạng lưới kết nối với các chuyên gia trong ngành.</p>
+          </article>
+          <article class="lp-about__vision" data-reveal="fly-left" style="--i:1">
+            <h3>Tầm nhìn</h3>
+            <p>Định hướng nghề nghiệp, trang bị kỹ năng làm việc và năng lực chuyên môn cho sinh viên sẵn sàng trở thành nguồn nhân lực chất lượng cao tại Việt Nam và thế giới ngay khi tốt nghiệp đại học.</p>
+            <img src="assets/img/vision.svg" alt="" width="204" height="185" loading="lazy">
+          </article>
+        </div>
+        <div class="lp-about__side">
+          <article class="lp-about__stat" data-reveal="fly-right" style="--i:2">
+            <p class="lp-about__num"><span class="lp-sr-only">800+</span><span aria-hidden="true"><span data-count-to="800">800</span>+</span></p>
+            <p class="lp-about__label">sinh viên tham gia thực nghiệm</p>
+          </article>
+          <article class="lp-mission" data-reveal="fly-right" style="--i:3">
+            <h3>Sứ mệnh</h3>
+            <ul role="list">
+              <li><span class="lp-icon-disc lp-icon-disc--white"><svg class="ph ph-briefcase-fill" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M152,112a8,8,0,0,1-8,8H112a8,8,0,0,1,0-16h32A8,8,0,0,1,152,112Zm80-40V200a16,16,0,0,1-16,16H40a16,16,0,0,1-16-16V72A16,16,0,0,1,40,56H80V48a24,24,0,0,1,24-24h48a24,24,0,0,1,24,24v8h40A16,16,0,0,1,232,72ZM96,56h64V48a8,8,0,0,0-8-8H104a8,8,0,0,0-8,8Zm120,57.61V72H40v41.61A184,184,0,0,0,128,136,184,184,0,0,0,216,113.61Z"/></svg></span>Tăng cơ hội trúng tuyển vào Top 100 doanh nghiệp tại Việt Nam</li>
+              <li><span class="lp-icon-disc lp-icon-disc--white"><svg class="ph ph-caret-double-down-fill" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M215.39,132.94a8,8,0,0,1-1.73,8.72l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,48,128h60.69L42.34,61.66A8,8,0,0,1,48,48H208a8,8,0,0,1,5.66,13.66L147.31,128H208A8,8,0,0,1,215.39,132.94Z"/></svg></span>Giảm tỷ lệ nhảy việc của sinh viên mới ra trường</li>
+              <li><span class="lp-icon-disc lp-icon-disc--white"><svg class="ph ph-star-fill" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M234.29,114.85l-45,38.83L203,211.75a16.4,16.4,0,0,1-24.5,17.82L128,198.49,77.47,229.57A16.4,16.4,0,0,1,53,211.75l13.76-58.07-45-38.83A16.46,16.46,0,0,1,31.08,86l59-4.76,22.76-55.08a16.36,16.36,0,0,1,30.27,0l22.75,55.08,59,4.76a16.46,16.46,0,0,1,9.37,28.86Z"/></svg></span>Nâng cao chất lượng nguồn lao động trẻ tại Việt Nam</li>
+              <li><span class="lp-icon-disc lp-icon-disc--white"><svg class="ph ph-handshake-fill" viewBox="0 0 256 256" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l40-40,15.08-15.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41Zm-41.87,41.86L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm-25.72,34.8a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></svg></span>Kết nối nhà trường &amp; doanh nghiệp</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education partners (3172:3706) ===== -->
+    <section class="lp-home__sec lp-edu" data-reveal="section" aria-labelledby="edu-title">
+      <div class="lp-container lp-container--col">
+        <div class="lp-edu__head">
+          <h2 class="lp-h2" id="edu-title" data-split>Đối tác giáo dục</h2>
+          <p class="lp-body" data-reveal>Các trường và chương trình đào tạo đã tích hợp ETA vào học phần để nâng cao năng lực nghề nghiệp (Employability) cho sinh viên.</p>
+        </div>
+        <ul class="lp-edu__logos" role="list" data-stagger>
+          <li data-reveal><img src="assets/img/edu-wsu.svg" alt="Western Sydney University" width="349" height="80" loading="lazy"></li>
+          <li data-reveal><img src="assets/img/edu-gp.svg" alt="Global Pathways" width="160" height="80" loading="lazy"></li>
+          <li data-reveal><img src="assets/img/edu-uehisb.svg" alt="UEH ISB Honours College" width="260" height="80" loading="lazy"></li>
+          <li data-reveal><img src="assets/img/edu-isb.svg" alt="ISB International Education Institute" width="196" height="80" loading="lazy"></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Partners (3172:3706) ===== -->
+    <section class="lp-home__sec lp-partners-sec" data-reveal="section" aria-labelledby="partners-title">
+      <div class="lp-container lp-container--col lp-partners">
+        <div class="lp-partners__copy">
+          <h2 class="lp-h2" id="partners-title" data-split>Đối tác doanh nghiệp</h2>
+          <p class="lp-body" data-reveal>Vinh danh các doanh nghiệp thuộc Top 100 doanh nghiệp tại Việt Nam đã đồng hành cùng chương trình với vai trò tiên phong, giới thiệu và lan tỏa khái niệm Externship tại thị trường Việt Nam</p>
+          <a class="lp-btn" href="partner.html" data-reveal><span class="lp-btn__label"><span>Trở thành đối tác</span></span></a>
+        </div>
+        <div class="lp-columns" aria-hidden="true">
+          <div class="lp-columns__col lp-columns__col--up">
+            <div class="lp-columns__track lp-columns__track--fast">
+              <div class="lp-columns__logo"><img src="assets/img/logo-central.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-lavie.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-guardian.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-colgate.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-loreal.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-aeon.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-central.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-lavie.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-guardian.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-colgate.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-loreal.webp" alt="" loading="lazy"></div>
+              <div class="lp-columns__logo"><img src="assets/img/logo-aeon.webp" alt="" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="lp-columns__col lp-columns__col--down">
+            <div class="lp-columns__track lp-columns__track--slow">
+              <div class="lp-columns__photo"><img src="assets/img/event-1.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-2.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-3.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-4.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-5.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-1.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-2.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-3.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-4.jpg" alt="" loading="lazy"></div>
+              <div class="lp-columns__photo"><img src="assets/img/event-5.jpg" alt="" loading="lazy"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Goals (3172:3368) ===== -->
+    <section class="lp-home__sec lp-home__sec--white" data-reveal="section" aria-labelledby="goals-title">
+      <div class="lp-container lp-container--col lp-goals">
+        <div class="lp-goals__head">
+          <h2 class="lp-h2" id="goals-title" data-split>Mục tiêu phát triển</h2>
+        </div>
+        <div class="lp-goals__cards" data-stagger>
+          <article class="lp-goal lp-goal--blue" data-reveal>
+            <div class="lp-goal__art"><img src="assets/img/goal-work.png" alt="" width="308" height="223" loading="lazy"></div>
+            <div class="lp-goal__body">
+              <div class="lp-goal__head"><span class="lp-icon-disc"><svg class="lucide lucide-briefcase-business" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><h3>Kỹ năng làm việc</h3></div>
+              <ul class="lp-goal__list" role="list"><li>Kỹ năng nghiên cứu, quan sát</li><li>Làm việc nhóm</li><li>Tác phong làm việc chuyên nghiệp</li><li>Kỹ năng thuyết trình</li></ul>
+            </div>
+          </article>
+          <article class="lp-goal" data-reveal>
+            <div class="lp-goal__art"><img src="assets/img/goal-skills.png" alt="" width="308" height="223" loading="lazy"></div>
+            <div class="lp-goal__body">
+              <div class="lp-goal__head"><span class="lp-icon-disc lp-icon-disc--orange"><svg class="lucide lucide-puzzle" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></svg></span><h3>Năng lực chuyên môn</h3></div>
+              <ul class="lp-goal__list" role="list"><li>Hành vi mua hàng</li><li>Phân tích thị trường</li><li>Vận hành bán lẻ</li><li>Tư duy kinh doanh</li></ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Benefits — "Giá trị cho sinh viên" (3172:3193) ===== -->
+    <section class="lp-home__sec lp-home__sec--white" data-reveal="section" aria-labelledby="benefits-title">
+      <div class="lp-container lp-container--col lp-benefits-wrap">
+        <h2 class="lp-h2" id="benefits-title" data-split>Giá trị cho sinh viên</h2>
+        <div class="lp-benefits">
+        <!-- TODO: thêm <img> poster + gắn link video khi có (cùng component .lp-video như trang Đối tác) -->
+        <button class="lp-video lp-benefits__video" type="button" data-reveal="left" aria-label="Phát video giới thiệu chương trình">
+          <span class="lp-video__play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="lp-video__meta"><span>Video placeholder · 16:9</span></span>
+        </button>
+        <div class="lp-benefits__content">
+          <ul class="lp-benefits__panel" role="list" data-reveal data-stagger>
+            <li class="lp-benefit"><span class="lp-icon-disc"><svg class="lucide lucide-award" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/><circle cx="12" cy="8" r="6"/></svg></span><div><h3>Chứng nhận 60h thực nghiệm</h3><p>Rèn luyện tác phong chuyên nghiệp, phát triển kỹ năng làm việc</p></div></li>
+            <li class="lp-benefit"><span class="lp-icon-disc"><svg class="lucide lucide-briefcase-business" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg></span><div><h3>Thử nghề, biết ngành</h3><p>Trải nghiệm môi trường kinh doanh, bán lẻ. Đào sâu hiểu biết về yêu cầu thực tế.</p></div></li>
+            <li class="lp-benefit"><span class="lp-icon-disc"><svg class="lucide lucide-users-round" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></svg></span><div><h3>Cơ hội việc làm</h3><p>Nhận thông tin tuyển dụng sớm &amp; cơ hội short-cut từ các doanh nghiệp đối tác.</p></div></li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Roadmap (3172:3232) ===== -->
+    <section class="lp-roadmap" data-reveal="section" aria-labelledby="roadmap-title">
+      <div class="lp-container lp-container--col">
+        <div class="lp-roadmap__grid">
+          <h2 class="lp-h2 lp-roadmap__title" id="roadmap-title" data-split>Lộ trình <span class="lp-pill">3 giai đoạn</span> thực nghiệm <br>tại doanh nghiệp</h2>
+          <ol class="lp-phases" role="list">
+            <li class="lp-phase">
+              <div class="lp-phase__head"><span class="lp-phase__label">Giai đoạn 1</span><h3>Nhận hướng dẫn &amp; lập kế hoạch</h3></div>
+              <div class="lp-phase__body">
+                <ul><li>Tham gia buổi định hướng và tiếp nhận thông tin từ doanh nghiệp.</li><li>Tìm hiểu về doanh nghiệp, phòng ban và vị trí trải nghiệm.</li><li>Trao đổi với người hướng dẫn về nhiệm vụ và kỳ vọng công việc.</li><li>Thống nhất kế hoạch và mục tiêu cần hoàn thành.</li></ul>
+                <div class="lp-phase__tags"><span data-tag="2">Business Acumen</span><span data-tag="3">Communication</span></div>
+              </div>
+            </li>
+            <li class="lp-phase">
+              <div class="lp-phase__head"><span class="lp-phase__label">Giai đoạn 2</span><h3>Làm việc &amp; nhận góp ý, phản hồi</h3></div>
+              <div class="lp-phase__body">
+                <ul><li>Thực hiện nhiệm vụ và dự án được doanh nghiệp phân công.</li><li>Phối hợp với các thành viên trong nhóm để giải quyết công việc.</li><li>Vận dụng kiến thức chuyên môn vào tình huống thực tế.</li><li>Tiếp nhận góp ý, điều chỉnh phương pháp làm việc và cải thiện kết quả.</li></ul>
+                <div class="lp-phase__tags"><span data-tag="1">Resilience, Teamwork &amp; Ethics</span><span data-tag="3">Communication</span><span data-tag="4">Analytical Thinking</span><span data-tag="5">Knowledge &amp; Application</span></div>
+              </div>
+            </li>
+            <li class="lp-phase">
+              <div class="lp-phase__head"><span class="lp-phase__label">Giai đoạn 3</span><h3>Nghiệm thu &amp; đánh giá</h3></div>
+              <div class="lp-phase__body">
+                <ul><li>Hoàn thiện và bàn giao nhiệm vụ hoặc sản phẩm được giao.</li><li>Trình bày kết quả và chia sẻ những kinh nghiệm tích lũy.</li><li>Nhận xét, đánh giá từ người hướng dẫn tại doanh nghiệp.</li><li>Nhìn nhận điểm mạnh, điểm cần cải thiện và định hướng phát triển tiếp theo.</li></ul>
+                <div class="lp-phase__tags"><span data-tag="1">Resilience, Teamwork &amp; Ethics</span><span data-tag="3">Communication</span><span data-tag="4">Analytical Thinking</span><span data-tag="5">Knowledge &amp; Application</span></div>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Schedule (3172:3459) ===== -->
+    <section class="lp-home__sec lp-home__sec--white" data-reveal="section" aria-labelledby="schedule-title">
+      <div class="lp-container lp-container--col lp-schedule">
+        <div class="lp-timeline" data-reveal>
+          <div class="lp-timeline__rail" aria-hidden="true"></div>
+          <div class="lp-timeline__list">
+            <div class="lp-timeline__group">
+              <p class="lp-timeline__label">ĐÃ DIỄN RA</p>
+              <ul role="list">
+                <li class="lp-trow"><img src="assets/img/logo-central.webp" alt="" loading="lazy"><strong>Central Retail</strong><time>09.01.2026 - 23.01.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-loreal.webp" alt="" loading="lazy"><strong>L’Oréal Việt Nam</strong><time>09.01.2026 - 31.01.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-central.webp" alt="" loading="lazy"><strong>Central Retail</strong><time>09.03.2026 - 25.03.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-lavie.webp" alt="" loading="lazy"><strong>La Vie Việt Nam</strong><time>13.03.2026 - 31.04.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-colgate.webp" alt="" loading="lazy"><strong>Colgate</strong><time>01.05.2026 - 31.07.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-guardian.webp" alt="" loading="lazy"><strong>Guardian</strong><time>01.05.2026 - 31.05.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-central.webp" alt="" loading="lazy"><strong>Central Retail</strong><time>01.05.2026 - 31.05.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-central.webp" alt="" loading="lazy"><strong>Central Retail</strong><time>10.06.2026 - 25.06.2026</time></li>
+                <li class="lp-trow"><img src="assets/img/logo-colgate.webp" alt="" loading="lazy"><strong>Colgate</strong><time>02.06.2026 - 17.06.2026</time></li>
+              </ul>
+            </div>
+            <div class="lp-timeline__group">
+              <p class="lp-timeline__label lp-timeline__label--live">ĐANG DIỄN RA</p>
+              <ul role="list">
+                <li class="lp-trow lp-trow--live"><img src="assets/img/logo-aeon.webp" alt="" loading="lazy"><strong>AEON</strong><time>02.06.2026 - 17.06.2026</time></li>
+                <li class="lp-trow lp-trow--live"><img src="assets/img/logo-central.webp" alt="" loading="lazy"><strong>Central Retail</strong><time>02.06.2026 - 17.06.2026</time></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="lp-schedule__media">
+          <h2 class="lp-h2" id="schedule-title" data-split>Lịch các khóa Externship Talent Accelerator 2026</h2>
+          <figure class="lp-schedule__photo" data-reveal="scale">
+            <img src="assets/img/schedule-1000.webp" srcset="assets/img/schedule-700.webp 700w, assets/img/schedule-1000.webp 1000w, assets/img/schedule-1400.webp 1400w" sizes="(min-width: 1024px) 486px, calc(100vw - 32px)" alt="Sinh viên cùng xem tài liệu trong buổi học" width="1400" height="934" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Guide (3172:3538) ===== -->
+    <section class="lp-home__sec lp-home__sec--white lp-home__sec--tight" data-reveal="section" aria-labelledby="guide-title">
+      <div class="lp-container">
+        <div class="lp-guide" data-reveal="scale">
+          <div class="lp-guide__device" aria-hidden="true">
+            <img src="assets/img/laptop.svg" alt="" width="491" height="401" loading="lazy">
+            <div class="lp-guide__screen">
+              <img src="assets/img/logo.svg" alt="" width="186" height="48">
+            </div>
+            <div class="lp-guide__window"><span class="lp-guide__cursor"><svg viewBox="0 0 24 24"><path d="M4 2.5 20 12l-7.2 1.6L9.4 21z" fill="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span></div>
+          </div>
+          <div class="lp-guide__content">
+            <h2 class="lp-h2" id="guide-title" data-split>Hướng dẫn đăng ký</h2>
+            <ol class="lp-steps" role="list" data-stagger>
+              <li class="lp-step" data-reveal>
+                <span class="lp-step__icon"><svg class="lucide lucide-mouse-pointer-click" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg></span>
+                <h3>Bước 1</h3>
+                <p>Hoàn thành đơn đăng ký tại đây</p>
+                <a class="lp-btn" href="register.html"><span class="lp-btn__label"><span>Đăng ký</span></span></a>
+              </li>
+              <li class="lp-step" data-reveal>
+                <span class="lp-step__icon"><svg class="lucide lucide-mail-open" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.2 8.4c.5.38.8.97.8 1.6v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V10a2 2 0 0 1 .8-1.6l8-6a2 2 0 0 1 2.4 0l8 6Z"/><path d="m22 10-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 10"/></svg></span>
+                <h3>Bước 2</h3>
+                <p>Kiểm tra email xác nhận đăng ký thành công (sau 24 tiếng)</p>
+              </li>
+              <li class="lp-step" data-reveal>
+                <span class="lp-step__icon"><svg class="lucide lucide-bell-ring" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></svg></span>
+                <h3>Bước 3</h3>
+                <p>Theo dõi email để được hướng dẫn tham gia chương trình</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ (3172:3715) ===== -->
+    <section class="lp-home__sec lp-faq" data-reveal="section" aria-labelledby="faq-title">
+      <div class="lp-container lp-container--col lp-faq__inner">
+        <div class="lp-faq__copy">
+          <h2 class="lp-h2" id="faq-title" data-split>Câu hỏi thường gặp</h2>
+          <p data-reveal>Nếu bạn có bất kỳ thắc mắc nào,<br> hãy đặt câu hỏi với trợ lý ảo ESI của chúng tôi</p>
+          <a class="lp-btn" href="#" data-reveal><span class="lp-btn__label"><span>Đặt câu hỏi</span></span></a>
+        </div>
+        <div class="lp-faq__art" aria-hidden="true" data-reveal="right">
+          <div class="lp-chatcard" data-chat>
+            <svg class="lp-chatcard__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="lp-spark__big" d="M9 2l1.6 5.4L16 9l-5.4 1.6L9 16l-1.6-5.4L2 9l5.4-1.6z"/><path class="lp-spark__small" d="M18 13l.9 2.6 2.6.9-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/></svg>
+            <i class="lp-b-gray lp-b1" data-msg="user"></i>
+            <i class="lp-b-tag lp-b2" data-msg="bot">ESI</i>
+            <i class="lp-b-blue lp-b3" data-msg="bot"></i>
+            <i class="lp-b-gray lp-b4" data-msg="user"></i>
+            <i class="lp-b-tag lp-b5" data-msg="bot">ESI</i>
+            <i class="lp-b-blue lp-b6" data-msg="bot"></i>
+          </div>
+          <img class="lp-faq__books" src="assets/img/faq-chatbot.svg" alt="" width="224" height="130" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Footer (shared) ===== -->
+  <footer class="lp-footer">
+    <img class="lp-footer__compass" src="assets/img/compass-footer.svg" alt="" aria-hidden="true" data-rotate-scroll="0.04" loading="lazy">
+    <div class="lp-container lp-footer__grid">
+      <div>
+        <img class="lp-footer__logo" src="assets/img/logo.svg" alt="Externship Talent Accelerator" width="186" height="48" loading="lazy">
+        <div class="lp-footer__by">Đơn vị triển khai<span class="lp-footer__logos"><img src="assets/img/logo-tcp-dark.svg" alt="Talent Connect Plus" width="150" height="32" loading="lazy"><img src="assets/img/logo-voco.svg" alt="VOCO Center" width="36" height="36" loading="lazy"></span></div>
+      </div>
+      <div>
+        <h2>Externship Talent Accelerator — ETA</h2>
+        <p>Là chương trình Thực nghiệm với doanh nghiệp được triển khai bởi <a href="https://talentconnectplus.edu.vn/" target="_blank" rel="noopener">Talent Connect Plus</a> &amp; <a href="https://www.voco-center.com/" target="_blank" rel="noopener">VOCO Center</a>, mang đến cơ hội trải nghiệm thực tế trong môi trường doanh nghiệp, giúp sinh viên nâng cao năng lực và tăng sức cạnh tranh trên thị trường lao động.</p>
+      </div>
+      <div>
+        <h2>Theo dõi chúng tôi</h2>
+        <div class="lp-footer__social">
+          <a href="#" aria-label="Facebook"><img src="assets/img/ic-facebook.svg" alt="" width="20" height="20"></a>
+          <a href="#" aria-label="LinkedIn"><img src="assets/img/ic-linkedin.svg" alt="" width="20" height="20"></a>
+        </div>
+        <div class="lp-footer__links">
+          <a href="mailto:eta@talentconnectplus.edu.vn"><svg class="lucide lucide-mail" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>eta@talentconnectplus.edu.vn</a>
+          <a href="tel:0857289977"><svg class="lucide lucide-phone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0857 289 977</a>
+        </div>
+      </div>
+    </div>
+    <div class="lp-footer__bottom">
+      <div class="lp-container lp-footer__bottom-inner">
+        <span>© 2026 Externship Talent Accelerator</span>
+        <nav class="lp-footer__legal" aria-label="Chính sách và điều khoản">
+          <a href="https://talentconnectplus.edu.vn/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a>
+          <a href="https://talentconnectplus.edu.vn/dieu-khoan-su-dung/" target="_blank" rel="noopener">Điều khoản sử dụng</a>
+        </nav>
+        <button class="lp-to-top" type="button" data-to-top>Về đầu trang <svg class="lucide lucide-arrow-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

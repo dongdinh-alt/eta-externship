@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Đăng ký thực nghiệm — Externship Talent Accelerator</title>
+  <meta name="description" content="Đăng ký tham gia chương trình thực nghiệm doanh nghiệp Externship Talent Accelerator.">
+  <meta name="theme-color" content="#0a0e49">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-vietnamese.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/register.css">
+  <!-- Flag JS support before first paint so [data-reveal] content is only hidden when the animation script will run -->
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="assets/js/bundle/register.js" defer></script>
+</head>
+<body class="lp-page">
+  <a class="lp-skip" href="#main">Bỏ qua tới nội dung</a>
+
+  <!-- ===== Header (shared) ===== -->
+  <header class="lp-header">
+    <div class="lp-header__bar">
+      <a class="lp-brand" href="index.html" aria-label="Externship Talent Accelerator — Trang chủ. Đơn vị triển khai: Talent Connect Plus và VOCO Center">
+        <img class="lp-brand__logo" src="assets/img/logo.svg" alt="" width="186" height="48">
+        <span class="lp-brand__by"><span>Đơn vị triển khai</span><img src="assets/img/logo-tcp-color.svg" alt="Talent Connect Plus" width="62" height="32"><img src="assets/img/logo-voco.svg" alt="VOCO Center" width="26" height="26"></span>
+      </a>
+      <nav class="lp-nav" aria-label="Điều hướng chính">
+        <ul class="lp-nav__list" role="list">
+          <li><a class="lp-nav__link" href="index.html">Giới thiệu</a></li>
+          <li><a class="lp-nav__link" href="partner.html">Trở thành đối tác</a></li>
+          <li><a class="lp-nav__link" href="blog.html">Blog</a></li>
+          <li aria-hidden="true" class="lp-nav__pill"></li>
+        </ul>
+      </nav>
+      <div class="lp-header__actions">
+        <div class="lp-lang">
+          <button class="lp-lang__btn" type="button" aria-expanded="false" aria-haspopup="true" data-disclosure aria-label="VI – Ngôn ngữ: Tiếng Việt">VI <svg class="lucide lucide-chevron-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="lp-lang__menu">
+            <a href="index.html" aria-current="true" lang="vi">Tiếng Việt <span>VI</span></a>
+            <a href="#" lang="en">English <span>EN</span></a>
+          </div>
+        </div>
+        <a class="lp-btn lp-btn--sm lp-header__cta" href="register.html"><span class="lp-btn__label"><span>Đăng ký thực nghiệm</span></span></a>
+        <button class="lp-burger" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Mở menu"><span class="lp-burger__lines"></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="lp-mobile-nav" id="mobile-nav">
+    <ul class="lp-mobile-nav__list" role="list">
+      <li><a href="index.html">Giới thiệu <small>01</small></a></li>
+      <li><a href="partner.html">Trở thành đối tác <small>02</small></a></li>
+      <li><a href="blog.html">Blog <small>03</small></a></li>
+    </ul>
+    <a class="lp-btn lp-btn--lg" href="register.html"><span class="lp-btn__label"><span>Đăng ký thực nghiệm</span></span><span class="lp-btn__icon"><svg class="lucide lucide-arrow-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></a>
+  </div>
+
+  <!--
+    Registration window — set by the backend/CMS (ISO 8601 with timezone).
+    · now < opens-at          → closed, countdown to opens-at
+    · opens-at ≤ now ≤ closes-at → open, countdown to closes-at
+    · now > closes-at         → closed, countdown to next-opens-at
+    QA override: ?state=open | ?state=closed   ·   Floating open/closed switch: automatic on localhost and *.vercel.app, ?demo=1 elsewhere (adds sample-data buttons)
+  -->
+  <main id="main" class="lp-reg" data-reg
+        data-opens-at="2026-10-01T00:00:00+07:00"
+        data-closes-at="2026-10-31T23:59:59+07:00"
+        data-next-opens-at="2027-01-05T09:00:00+07:00">
+
+    <!-- ===== Closed ===== -->
+    <section class="lp-container lp-closed" data-view="closed" aria-labelledby="closed-title" hidden>
+      <div class="lp-closed__main">
+        <div class="lp-closed__copy">
+          <span class="lp-badge lp-badge--live lp-badge--closed">Đã đóng đăng ký</span>
+          <h1 class="lp-h1" id="closed-title">Đăng ký Chương trình <span class="lp-accent">Thực nghiệm Doanh nghiệp</span></h1>
+          <p class="lp-lead">Chương trình ETA <strong data-cohort-running>Tháng 10</strong> đang diễn ra. Form đăng ký sẽ được mở lại vào ngày <strong><time data-next-date>05/01/2027</time></strong>.</p>
+          <div class="lp-hero__actions">
+            <a class="lp-btn lp-btn--lg" href="index.html"><span class="lp-btn__label"><span>Quay lại trang chủ</span></span></a>
+            <a class="lp-btn lp-btn--lg lp-btn--ghost" href="index.html#schedule-title"><span class="lp-btn__label"><span>Xem lịch các khóa</span></span></a>
+          </div>
+        </div>
+        <div class="lp-closed__art" aria-hidden="true">
+          <img src="assets/img/benefits.svg" alt="" width="402" height="430" class="lp-flip">
+          <div class="lp-closed__stamp">
+            <svg viewBox="0 0 120 120"><defs><path id="stamp-circle" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text font-size="9" font-weight="700"><textPath href="#stamp-circle" textLength="298" lengthAdjust="spacing">COMING SOON · ETA 2027 · COMING SOON · ETA 2027 ·</textPath></text></svg>
+            <span>Sắp<br>mở lại</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interest form while registration is closed — other schools only.
+           TODO(integration): POST to the same "other school" endpoint as the open flow. -->
+      <form class="lp-reg-card lp-closed__form" data-lead-form="reg-success-other" action="#" method="post" aria-labelledby="interest-title">
+        <div class="lp-panel__title">
+          <h2 id="interest-title">Nhận thông tin kỳ thực nghiệm tiếp theo</h2>
+          <p>Dành cho sinh viên các trường khác — để lại thông tin, ETA sẽ liên hệ khi có kỳ phù hợp.</p>
+        </div>
+        <p class="lp-flow-note"><svg class="lucide lucide-info" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Hiện chương trình ưu tiên sinh viên học môn Professional Careers &amp; Employability (WSU Việt Nam và Global Pathways). Bạn vẫn có thể để lại thông tin để nhận thông báo khi ETA mở rộng.</span></p>
+        <div class="lp-field"><label class="lp-label" for="i-school">Tên trường<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="i-school" name="schoolName" placeholder="Ví dụ: Đại học Văn Lang" autocomplete="organization" required></div>
+        <div class="lp-row">
+          <div class="lp-field"><label class="lp-label" for="i-name">Họ và tên<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="i-name" name="fullName" autocomplete="name" placeholder="Nguyễn Văn A" required></div>
+          <div class="lp-field"><label class="lp-label" for="i-phone">Số điện thoại<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="i-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" pattern="^(\+84|0)[0-9\s]{9,12}$" data-msg-pattern="Số điện thoại gồm 10 chữ số, ví dụ 0901 234 567" required></div>
+        </div>
+        <div class="lp-row">
+          <div class="lp-field"><label class="lp-label" for="i-email">Email sinh viên<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="i-email" name="email" type="email" autocomplete="email" placeholder="ten@truong.edu.vn" required></div>
+          <div class="lp-field"><label class="lp-label" for="i-sid">MSSV<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="i-sid" name="studentId" inputmode="numeric" placeholder="Nhập mã số sinh viên" required></div>
+        </div>
+        <div class="lp-row">
+          <div class="lp-field"><label class="lp-label" for="i-major">Ngành học<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="i-major" name="major" placeholder="Ví dụ: Marketing" required></div>
+          <div class="lp-field"><label class="lp-label" for="i-grad">Năm tốt nghiệp<span class="lp-req" aria-hidden="true">*</span></label>
+            <select class="lp-select" id="i-grad" name="gradYear" required><option value="" disabled selected>Chọn năm</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+        </div>
+        <div class="lp-field"><label class="lp-label" for="i-when">Bạn mong muốn tham gia khi nào?<span class="lp-req" aria-hidden="true">*</span></label>
+          <select class="lp-select" id="i-when" name="joinWhen" required><option value="" disabled selected>Chọn 1 phương án</option><option>Trong 1 tháng tới</option><option>3 tháng tới</option><option>6 tháng tới</option><option>Chưa xác định</option></select></div>
+        <div class="lp-field">
+          <label class="lp-check"><input type="checkbox" name="consent" required><span>Tôi đã đọc các điều khoản về <a href="#">Bảo mật thông tin</a> và đồng ý cho BTC ETA sử dụng thông tin của tôi cho các hoạt động chương trình và chia sẻ cho đối tác doanh nghiệp.</span></label>
+        </div>
+        <div class="lp-panel__actions">
+          <button class="lp-btn lp-btn--lg" type="submit"><span class="lp-btn__label"><span>Nhận thông tin</span></span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== Open ===== -->
+    <section class="lp-container lp-open" data-view="open" aria-labelledby="open-title">
+      <aside class="lp-open__aside">
+        <h1 class="lp-h1" id="open-title">Đăng ký Chương trình <span class="lp-accent">Thực nghiệm Doanh nghiệp</span></h1>
+        <div class="lp-deadline">
+          <p>Đóng đăng ký sau</p>
+          <div class="lp-countdown lp-countdown--sm" data-countdown="close" role="timer" aria-live="off">
+            <div class="lp-countdown__unit"><span class="lp-countdown__num" data-unit="d"><span>00</span></span><span class="lp-countdown__label">Ngày</span></div>
+            <div class="lp-countdown__unit"><span class="lp-countdown__num" data-unit="h"><span>00</span></span><span class="lp-countdown__label">Giờ</span></div>
+            <div class="lp-countdown__unit"><span class="lp-countdown__num" data-unit="m"><span>00</span></span><span class="lp-countdown__label">Phút</span></div>
+            <div class="lp-countdown__unit"><span class="lp-countdown__num" data-unit="s"><span>00</span></span><span class="lp-countdown__label">Giây</span></div>
+          </div>
+        </div>
+        <ol class="lp-vsteps" role="list" aria-label="Các bước đăng ký">
+          <li data-step-item="info"><span class="lp-stepper__dot"><span class="lp-stepper__num">1</span><svg class="lucide lucide-check lp-stepper__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Thông tin cá nhân</strong><span class="lp-vsteps__desc">Trường, liên hệ, học tập</span></span></li>
+          <li data-step-item="application" data-flow="pce"><span class="lp-stepper__dot"><span class="lp-stepper__num">2</span><svg class="lucide lucide-check lp-stepper__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Đơn ứng tuyển</strong><span class="lp-vsteps__desc">3 nguyện vọng công việc</span></span></li>
+          <li data-step-item="cv" data-flow="pce"><span class="lp-stepper__dot"><span class="lp-stepper__num">3</span><svg class="lucide lucide-check lp-stepper__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Tải lên CV</strong><span class="lp-vsteps__desc">PDF/DOC, tối đa 10MB</span></span></li>
+          <li data-step-item="timing" data-flow="other" hidden><span class="lp-stepper__dot"><span class="lp-stepper__num">2</span><svg class="lucide lucide-check lp-stepper__check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span><strong>Thời điểm tham gia</strong><span class="lp-vsteps__desc">Nhận thông tin kỳ phù hợp</span></span></li>
+        </ol>
+        <div class="lp-help">
+          <strong>Cần hỗ trợ?</strong>
+          <a href="tel:0866654854"><svg class="lucide lucide-phone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0866 654 854</a>
+          <a href="mailto:eta@talentconnectplus.edu.vn"><svg class="lucide lucide-mail" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>eta@talentconnectplus.edu.vn</a>
+        </div>
+      </aside>
+
+      <form class="lp-reg-card" id="reg-form" action="#" method="post" enctype="multipart/form-data" aria-labelledby="open-title">
+        <div class="lp-reg-progress" data-progress aria-hidden="true"></div>
+        <p class="lp-reg-stepcount" data-step-count aria-hidden="true"></p>
+        <p class="lp-sr-only" aria-live="polite" data-step-announcer></p>
+
+        <div class="lp-panels" data-panels>
+          <!-- Step 1 · Thông tin -->
+          <fieldset class="lp-panel" data-panel="info">
+            <legend class="lp-sr-only">Bước 1: Thông tin cá nhân</legend>
+            <div class="lp-panel__title"><span class="lp-eyebrow" aria-hidden="true">Bước 1</span><h2>Thông tin đăng ký</h2><p>Chọn trường bạn đang học trước — lựa chọn này quyết định các bước tiếp theo.</p></div>
+            <div class="lp-field">
+              <fieldset class="lp-choice">
+                <legend class="lp-label">Trường<span class="lp-req" aria-hidden="true">*</span></legend>
+                <div class="lp-choice__grid">
+                  <label class="lp-choice__opt"><input type="radio" name="school" value="wsu" required data-flow-value="pce"><span class="lp-choice__card"><span><strong>Western Sydney University</strong></span><span class="lp-choice__tick"></span></span></label>
+                  <label class="lp-choice__opt"><input type="radio" name="school" value="global-pathways" data-flow-value="pce"><span class="lp-choice__card"><span><strong>Global Pathways</strong></span><span class="lp-choice__tick"></span></span></label>
+                  <label class="lp-choice__opt"><input type="radio" name="school" value="other" data-flow-value="other"><span class="lp-choice__card"><span><strong>Trường khác</strong></span><span class="lp-choice__tick"></span></span></label>
+                </div>
+              </fieldset>
+            </div>
+            <div class="lp-collapse" data-open="false" data-other-school>
+              <div>
+                <div class="lp-stack lp-reg__choices">
+                  <p class="lp-flow-note"><svg class="lucide lucide-info" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><span>Hiện chương trình ưu tiên sinh viên học môn Professional Careers &amp; Employability (WSU Việt Nam và Global Pathways). Bạn vẫn có thể để lại thông tin để nhận thông báo khi ETA mở rộng.</span></p>
+                  <div class="lp-field"><label class="lp-label" for="r-school-name">Tên trường<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-school-name" name="schoolName" placeholder="Ví dụ: Đại học Văn Lang" autocomplete="organization" required disabled></div>
+                </div>
+              </div>
+            </div>
+            <div class="lp-row">
+              <div class="lp-field"><label class="lp-label" for="r-name">Họ và tên<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-name" name="fullName" autocomplete="name" placeholder="Nguyễn Văn A" required></div>
+              <div class="lp-field"><label class="lp-label" for="r-phone">Số điện thoại<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" pattern="^(\+84|0)[0-9\s]{9,12}$" data-msg-pattern="Số điện thoại gồm 10 chữ số, ví dụ 0901 234 567" required></div>
+            </div>
+            <div class="lp-row">
+              <div class="lp-field"><label class="lp-label" for="r-email">Email sinh viên<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-email" name="email" type="email" autocomplete="email" placeholder="ten@truong.edu.vn" required></div>
+              <div class="lp-field"><label class="lp-label" for="r-sid">MSSV<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-sid" name="studentId" inputmode="numeric" placeholder="Nhập mã số sinh viên" required></div>
+            </div>
+            <div class="lp-row">
+              <div class="lp-field"><label class="lp-label" for="r-major">Ngành học<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-major" name="major" placeholder="Ví dụ: Marketing" required></div>
+              <div class="lp-field"><label class="lp-label" for="r-grad">Năm tốt nghiệp<span class="lp-req" aria-hidden="true">*</span></label>
+                <select class="lp-select" id="r-grad" name="gradYear" required><option value="" disabled selected>Chọn năm</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option><option>2030</option></select></div>
+            </div>
+            <div class="lp-row">
+              <div class="lp-field"><label class="lp-label" for="r-gpa">GPA tích lũy<span class="lp-req" aria-hidden="true">*</span></label><input class="lp-input" id="r-gpa" name="gpa" type="number" inputmode="decimal" min="0" max="4" step="0.01" placeholder="Thang 4.0, ví dụ 3.5" data-msg-range="GPA trong khoảng 0 – 4.0" required></div>
+              <div class="lp-field"><label class="lp-label" for="r-lang">Ngôn ngữ ưu tiên<span class="lp-req" aria-hidden="true">*</span></label>
+                <select class="lp-select" id="r-lang" name="preferredLanguage" required><option value="" disabled selected>Chọn ngôn ngữ</option><option value="en">Tiếng Anh</option><option value="vi">Tiếng Việt</option></select></div>
+            </div>
+            <div class="lp-field"><label class="lp-label" for="r-source">Bạn biết ETA qua đâu?<span class="lp-req" aria-hidden="true">*</span></label>
+              <select class="lp-select" id="r-source" name="source" required><option value="" disabled selected>Chọn 1 phương án</option><option>Facebook / Fanpage Externship</option><option>LinkedIn</option><option>Website / email nhà trường</option><option>Giảng viên giới thiệu</option><option>Bạn bè giới thiệu</option><option>Khác</option></select></div>
+            <div class="lp-panel__actions">
+              <button class="lp-btn lp-btn--lg" type="button" data-next><span class="lp-btn__label"><span>Tiếp tục</span></span><span class="lp-btn__icon"><svg class="lucide lucide-arrow-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </fieldset>
+
+          <!-- Step 2 (PCE) · Đơn ứng tuyển -->
+          <fieldset class="lp-panel" data-panel="application" hidden>
+            <legend class="lp-sr-only">Bước 2: Đơn ứng tuyển</legend>
+            <div class="lp-panel__title"><span class="lp-eyebrow" aria-hidden="true">Bước 2</span><h2>Đơn ứng tuyển</h2><p>Xác định thứ tự ưu tiên các vị trí bạn muốn thực nghiệm và trả lời câu hỏi cho từng vị trí. Dùng nút ↑ ↓ để đổi thứ tự.</p></div>
+            <!-- TODO(content): job list is placeholder — render from the jobs API -->
+            <div class="lp-jobs">
+              <h3>Danh sách công việc</h3>
+              <a href="#" target="_blank" rel="noopener">Job #01 · Central Retail — Retail Operations <span>11/2026</span><svg class="lucide lucide-arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              <a href="#" target="_blank" rel="noopener">Job #02 · L’Oréal Việt Nam — Trade Marketing <span>11/2026</span><svg class="lucide lucide-arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              <a href="#" target="_blank" rel="noopener">Job #03 · La Vie Việt Nam — Market Research <span>11/2026</span><svg class="lucide lucide-arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              <a href="#" target="_blank" rel="noopener">Job #04 · Guardian — Store Experience <span>11/2026</span><svg class="lucide lucide-arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              <a href="#" target="_blank" rel="noopener">Job #05 · AEON — Customer Insight <span>11/2026</span><svg class="lucide lucide-arrow-up-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+            </div>
+            <div class="lp-prefs" data-prefs>
+              <section class="lp-pref" data-pref aria-labelledby="pref-1-title">
+                <div class="lp-pref__head">
+                  <span class="lp-pref__rank" data-pref-rank>1</span>
+                  <h3 id="pref-1-title" data-pref-title>Nguyện vọng 1</h3>
+                  <div class="lp-pref__move">
+                    <button type="button" data-move="-1" aria-label="Đưa nguyện vọng 1 lên"><svg class="lucide lucide-arrow-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+                    <button type="button" data-move="1" aria-label="Đưa nguyện vọng 1 xuống"><svg class="lucide lucide-arrow-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+                  </div>
+                </div>
+                <div class="lp-row">
+                  <div class="lp-field"><label class="lp-label" for="p1-job">Chọn công việc<span class="lp-req" aria-hidden="true">*</span></label>
+                    <select class="lp-select" id="p1-job" name="pref1Job" data-job-select required><option value="" disabled selected>Chọn 1 phương án</option><option value="job-01">Job #01 · Central Retail — Retail Operations</option><option value="job-02">Job #02 · L’Oréal Việt Nam — Trade Marketing</option><option value="job-03">Job #03 · La Vie Việt Nam — Market Research</option><option value="job-04">Job #04 · Guardian — Store Experience</option><option value="job-05">Job #05 · AEON — Customer Insight</option></select></div>
+                  <div class="lp-field"><label class="lp-label" for="p1-time">Thời gian thực nghiệm<span class="lp-req" aria-hidden="true">*</span></label>
+                    <select class="lp-select" id="p1-time" name="pref1Time" required><option value="" disabled selected>Chọn 1 phương án</option><option>03.11 – 17.11.2026 (2 tuần)</option><option>10.11 – 01.12.2026 (3 tuần)</option><option>17.11 – 15.12.2026 (4 tuần)</option></select></div>
+                </div>
+                <div class="lp-field">
+                  <div class="lp-field__top"><label class="lp-label" for="p1-why">Điều gì khiến bạn trở thành ứng viên Extern sáng giá cho vị trí này?<span class="lp-req" aria-hidden="true">*</span></label><span class="lp-counter" data-counter-for="p1-why" aria-hidden="true"><svg viewBox="0 0 18 18"><circle class="lp-counter__bg" cx="9" cy="9" r="7"/><circle class="lp-counter__fg" cx="9" cy="9" r="7"/></svg><span>0/100</span></span></div>
+                  <textarea class="lp-textarea" id="p1-why" name="pref1Why" rows="4" placeholder="Viết từ 100 – 200 từ" data-words="100-200" required></textarea>
+                </div>
+                <div class="lp-field">
+                  <div class="lp-field__top"><label class="lp-label" for="p1-know">Bạn đã biết gì về công ty và mong muốn nhận được điều gì từ kỳ Externship này?<span class="lp-req" aria-hidden="true">*</span></label><span class="lp-counter" data-counter-for="p1-know" aria-hidden="true"><svg viewBox="0 0 18 18"><circle class="lp-counter__bg" cx="9" cy="9" r="7"/><circle class="lp-counter__fg" cx="9" cy="9" r="7"/></svg><span>0/100</span></span></div>
+                  <textarea class="lp-textarea" id="p1-know" name="pref1Know" rows="4" placeholder="Viết từ 100 – 200 từ" data-words="100-200" required></textarea>
+                </div>
+              </section>
+              <section class="lp-pref" data-pref aria-labelledby="pref-2-title">
+                <div class="lp-pref__head">
+                  <span class="lp-pref__rank" data-pref-rank>2</span>
+                  <h3 id="pref-2-title" data-pref-title>Nguyện vọng 2</h3>
+                  <div class="lp-pref__move">
+                    <button type="button" data-move="-1" aria-label="Đưa nguyện vọng 2 lên"><svg class="lucide lucide-arrow-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+                    <button type="button" data-move="1" aria-label="Đưa nguyện vọng 2 xuống"><svg class="lucide lucide-arrow-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+                  </div>
+                </div>
+                <div class="lp-row">
+                  <div class="lp-field"><label class="lp-label" for="p2-job">Chọn công việc<span class="lp-req" aria-hidden="true">*</span></label>
+                    <select class="lp-select" id="p2-job" name="pref2Job" data-job-select required><option value="" disabled selected>Chọn 1 phương án</option><option value="job-01">Job #01 · Central Retail — Retail Operations</option><option value="job-02">Job #02 · L’Oréal Việt Nam — Trade Marketing</option><option value="job-03">Job #03 · La Vie Việt Nam — Market Research</option><option value="job-04">Job #04 · Guardian — Store Experience</option><option value="job-05">Job #05 · AEON — Customer Insight</option></select></div>
+                  <div class="lp-field"><label class="lp-label" for="p2-time">Thời gian thực nghiệm<span class="lp-req" aria-hidden="true">*</span></label>
+                    <select class="lp-select" id="p2-time" name="pref2Time" required><option value="" disabled selected>Chọn 1 phương án</option><option>03.11 – 17.11.2026 (2 tuần)</option><option>10.11 – 01.12.2026 (3 tuần)</option><option>17.11 – 15.12.2026 (4 tuần)</option></select></div>
+                </div>
+                <div class="lp-field">
+                  <div class="lp-field__top"><label class="lp-label" for="p2-why">Điều gì khiến bạn trở thành ứng viên Extern sáng giá cho vị trí này?<span class="lp-req" aria-hidden="true">*</span></label><span class="lp-counter" data-counter-for="p2-why" aria-hidden="true"><svg viewBox="0 0 18 18"><circle class="lp-counter__bg" cx="9" cy="9" r="7"/><circle class="lp-counter__fg" cx="9" cy="9" r="7"/></svg><span>0/100</span></span></div>
+                  <textarea class="lp-textarea" id="p2-why" name="pref2Why" rows="4" placeholder="Viết từ 100 – 200 từ" data-words="100-200" required></textarea>
+                </div>
+                <div class="lp-field">
+                  <div class="lp-field__top"><label class="lp-label" for="p2-know">Bạn đã biết gì về công ty và mong muốn nhận được điều gì từ kỳ Externship này?<span class="lp-req" aria-hidden="true">*</span></label><span class="lp-counter" data-counter-for="p2-know" aria-hidden="true"><svg viewBox="0 0 18 18"><circle class="lp-counter__bg" cx="9" cy="9" r="7"/><circle class="lp-counter__fg" cx="9" cy="9" r="7"/></svg><span>0/100</span></span></div>
+                  <textarea class="lp-textarea" id="p2-know" name="pref2Know" rows="4" placeholder="Viết từ 100 – 200 từ" data-words="100-200" required></textarea>
+                </div>
+              </section>
+              <section class="lp-pref" data-pref aria-labelledby="pref-3-title">
+                <div class="lp-pref__head">
+                  <span class="lp-pref__rank" data-pref-rank>3</span>
+                  <h3 id="pref-3-title" data-pref-title>Nguyện vọng 3</h3>
+                  <div class="lp-pref__move">
+                    <button type="button" data-move="-1" aria-label="Đưa nguyện vọng 3 lên"><svg class="lucide lucide-arrow-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+                    <button type="button" data-move="1" aria-label="Đưa nguyện vọng 3 xuống"><svg class="lucide lucide-arrow-down" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></button>
+                  </div>
+                </div>
+                <div class="lp-row">
+                  <div class="lp-field"><label class="lp-label" for="p3-job">Chọn công việc<span class="lp-req" aria-hidden="true">*</span></label>
+                    <select class="lp-select" id="p3-job" name="pref3Job" data-job-select required><option value="" disabled selected>Chọn 1 phương án</option><option value="job-01">Job #01 · Central Retail — Retail Operations</option><option value="job-02">Job #02 · L’Oréal Việt Nam — Trade Marketing</option><option value="job-03">Job #03 · La Vie Việt Nam — Market Research</option><option value="job-04">Job #04 · Guardian — Store Experience</option><option value="job-05">Job #05 · AEON — Customer Insight</option></select></div>
+                  <div class="lp-field"><label class="lp-label" for="p3-time">Thời gian thực nghiệm<span class="lp-req" aria-hidden="true">*</span></label>
+                    <select class="lp-select" id="p3-time" name="pref3Time" required><option value="" disabled selected>Chọn 1 phương án</option><option>03.11 – 17.11.2026 (2 tuần)</option><option>10.11 – 01.12.2026 (3 tuần)</option><option>17.11 – 15.12.2026 (4 tuần)</option></select></div>
+                </div>
+                <div class="lp-field">
+                  <div class="lp-field__top"><label class="lp-label" for="p3-why">Điều gì khiến bạn trở thành ứng viên Extern sáng giá cho vị trí này?<span class="lp-req" aria-hidden="true">*</span></label><span class="lp-counter" data-counter-for="p3-why" aria-hidden="true"><svg viewBox="0 0 18 18"><circle class="lp-counter__bg" cx="9" cy="9" r="7"/><circle class="lp-counter__fg" cx="9" cy="9" r="7"/></svg><span>0/100</span></span></div>
+                  <textarea class="lp-textarea" id="p3-why" name="pref3Why" rows="4" placeholder="Viết từ 100 – 200 từ" data-words="100-200" required></textarea>
+                </div>
+                <div class="lp-field">
+                  <div class="lp-field__top"><label class="lp-label" for="p3-know">Bạn đã biết gì về công ty và mong muốn nhận được điều gì từ kỳ Externship này?<span class="lp-req" aria-hidden="true">*</span></label><span class="lp-counter" data-counter-for="p3-know" aria-hidden="true"><svg viewBox="0 0 18 18"><circle class="lp-counter__bg" cx="9" cy="9" r="7"/><circle class="lp-counter__fg" cx="9" cy="9" r="7"/></svg><span>0/100</span></span></div>
+                  <textarea class="lp-textarea" id="p3-know" name="pref3Know" rows="4" placeholder="Viết từ 100 – 200 từ" data-words="100-200" required></textarea>
+                </div>
+              </section>
+            </div>
+            <div class="lp-panel__actions">
+              <button class="lp-btn lp-btn--text" type="button" data-back><span class="lp-btn__label"><span>Trở về</span></span></button>
+              <button class="lp-btn lp-btn--lg" type="button" data-next><span class="lp-btn__label"><span>Tiếp tục</span></span><span class="lp-btn__icon"><svg class="lucide lucide-arrow-right" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
+            </div>
+          </fieldset>
+
+          <!-- Step 3 (PCE) · CV -->
+          <fieldset class="lp-panel" data-panel="cv" hidden>
+            <legend class="lp-sr-only">Bước 3: Tải lên CV</legend>
+            <div class="lp-panel__title"><span class="lp-eyebrow" aria-hidden="true">Bước 3</span><h2>Tải lên CV</h2><p>CV giúp doanh nghiệp hiểu rõ hơn về bạn.</p></div>
+            <div class="lp-field">
+              <div class="lp-drop" data-drop>
+                <div class="lp-drop__state" data-drop-idle>
+                  <span class="lp-drop__icon"><svg class="lucide lucide-file-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M12 12v6"/><path d="m15 15-3-3-3 3"/></svg></span>
+                  <strong class="lp-drop__title">Tải lên CV của bạn</strong>
+                  <p>Hỗ trợ các định dạng .pdf, .doc, .docx — không quá 10MB</p>
+                  <!-- Visual only: the transparent file input above covers the whole zone (click + drag & drop) -->
+                  <span class="lp-btn lp-btn--ghost lp-drop__btn" aria-hidden="true"><span class="lp-btn__label"><span>Tải lên</span></span></span>
+                </div>
+                <div class="lp-drop__state" data-drop-file hidden>
+                  <div class="lp-file" data-file>
+                    <span class="lp-file__icon" data-file-ext>PDF</span>
+                    <span class="lp-file__meta"><strong data-file-name>CV.pdf</strong><span data-file-size>0 KB</span><span class="lp-file__bar"><i></i></span></span>
+                    <svg class="lucide lucide-circle-check lp-file__ok" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+                  </div>
+                  <div class="lp-drop__actions">
+                    <button class="lp-btn lp-btn--sm lp-btn--danger" type="button" data-file-remove><span class="lp-btn__label"><span>Xóa</span></span></button>
+                    <button class="lp-btn lp-btn--sm lp-btn--ghost" type="button" data-file-replace><span class="lp-btn__label"><span>Tải lên file khác</span></span></button>
+                  </div>
+                </div>
+                <input type="file" id="r-cv" name="cv" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-label="Tải lên CV (PDF hoặc DOC, tối đa 10MB)">
+              </div>
+            </div>
+            <div class="lp-field">
+              <label class="lp-check"><input type="checkbox" name="consentPce" required><span>Tôi đã đọc các điều khoản về <a href="#">Bảo mật thông tin</a> và đồng ý cho BTC ETA sử dụng thông tin của tôi cho các hoạt động chương trình và chia sẻ cho đối tác doanh nghiệp.</span></label>
+            </div>
+            <div class="lp-panel__actions">
+              <button class="lp-btn lp-btn--text" type="button" data-back><span class="lp-btn__label"><span>Trở về</span></span></button>
+              <button class="lp-btn lp-btn--lg lp-btn--orange" type="submit"><span class="lp-btn__label"><span>Xác nhận đăng ký</span></span></button>
+            </div>
+          </fieldset>
+
+          <!-- Step 2 (other schools) · Thời điểm -->
+          <fieldset class="lp-panel" data-panel="timing" hidden>
+            <legend class="lp-sr-only">Bước 2: Thời điểm tham gia</legend>
+            <div class="lp-panel__title"><span class="lp-eyebrow" aria-hidden="true">Bước 2</span><h2>Bạn mong muốn tham gia khi nào?</h2><p>ETA sẽ gửi thông tin về kỳ thực nghiệm phù hợp với thời gian của bạn.</p></div>
+            <div class="lp-field"><label class="lp-label" for="r-when">Thời điểm mong muốn<span class="lp-req" aria-hidden="true">*</span></label>
+              <select class="lp-select" id="r-when" name="joinWhen" required><option value="" disabled selected>Chọn 1 phương án</option><option>Trong 1 tháng tới</option><option>3 tháng tới</option><option>6 tháng tới</option><option>Chưa xác định</option></select></div>
+            <div class="lp-field">
+              <label class="lp-check"><input type="checkbox" name="consentOther" required><span>Tôi đã đọc các điều khoản về <a href="#">Bảo mật thông tin</a> và đồng ý cho BTC ETA sử dụng thông tin của tôi cho các hoạt động chương trình và chia sẻ cho đối tác doanh nghiệp.</span></label>
+            </div>
+            <div class="lp-panel__actions">
+              <button class="lp-btn lp-btn--text" type="button" data-back><span class="lp-btn__label"><span>Trở về</span></span></button>
+              <button class="lp-btn lp-btn--lg" type="submit"><span class="lp-btn__label"><span>Nhận thông tin</span></span><span class="lp-btn__icon"><svg class="lucide lucide-send-horizontal" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/></svg></span></button>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Confirm before sending -->
+  <dialog class="lp-modal lp-confirm" id="reg-confirm" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <div class="lp-modal__body">
+      <button class="lp-modal__close" type="button" data-close aria-label="Đóng"><svg class="lucide lucide-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <span class="lp-icon-disc lp-icon-disc--soft"><svg class="lucide lucide-clipboard-check" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>
+      <h2 class="lp-h3" id="confirm-title">Xác nhận gửi đăng ký?</h2>
+      <p class="lp-body" id="confirm-desc">Vui lòng kiểm tra lại thông tin. Sau khi gửi, hệ thống sẽ ghi nhận đơn đăng ký mới nhất của bạn.</p>
+      <dl class="lp-confirm__summary" data-confirm-summary></dl>
+      <div class="lp-confirm__actions">
+        <button class="lp-btn lp-btn--secondary lp-btn--lg" type="button" data-close><span class="lp-btn__label"><span>Kiểm tra lại</span></span></button>
+        <button class="lp-btn lp-btn--lg" type="button" data-confirm-send><span class="lp-btn__label"><span>Gửi đăng ký</span></span></button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Success · PCE -->
+  <dialog class="lp-modal" id="reg-success-pce" aria-labelledby="pce-success-title">
+    <div class="lp-modal__body">
+      <div class="lp-confetti" aria-hidden="true"></div>
+      <button class="lp-modal__close" type="button" data-close aria-label="Đóng"><svg class="lucide lucide-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <svg class="lp-modal__badge" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><path class="lp-badge-shape" fill="currentColor" d="M74.3047 32.5391L70.9742 30.0079C71.4072 28.4758 71.7735 27.1769 72.1066 26.0445C73.4388 21.5816 74.1715 19.117 72.3397 16.5857C70.5079 14.0545 68.01 13.9546 63.2806 13.8214H59.1507C58.5845 12.3559 58.1515 11.057 57.7519 9.95794C56.2198 5.5616 55.3539 3.29682 52.3564 2.16443C49.3589 1.03204 47.2606 2.63071 43.3972 5.29515L40.0666 7.59324L36.7361 5.36177C33.3056 2.66401 30.7744 0.998734 27.7435 1.9979C24.7127 2.99707 23.9134 5.32846 22.348 9.7581C21.9484 10.8572 21.4821 12.1561 20.9492 13.6549L16.6528 13.7881C11.99 13.7881 9.42548 13.9546 7.59367 16.4858C5.76186 19.0171 6.66112 21.4817 7.92673 25.9779C8.25978 27.1103 8.65945 28.4092 9.05912 29.9413L5.72856 32.4725C2.09825 35.2702 0 36.8355 0 39.9996C0 43.1636 2.03164 44.6957 5.72856 47.5266L9.05912 50.0579C8.65945 51.5899 8.25978 52.8888 7.92673 54.0212C6.5945 58.4842 5.86178 60.9488 7.69359 63.48C9.5254 66.0112 12.1232 66.0778 16.7527 66.2111H20.8493C21.4155 67.6765 21.8485 68.9754 22.2481 70.0745C23.8135 74.4708 24.6461 76.7356 27.6436 77.868C30.6411 79.0004 32.7394 77.4017 36.6028 74.7373L39.9334 72.4392L43.2639 74.6707C45.3182 76.4688 47.8536 77.6266 50.5579 78.0012C51.1584 77.995 51.7542 77.8938 52.3231 77.7015C55.3206 76.7356 56.1532 74.3709 57.7186 69.9413C58.1182 68.8422 58.5512 67.5433 59.1174 66.0778H63.2473C67.9101 66.0778 70.4746 65.9113 72.3064 63.3468C74.1382 60.7823 73.4388 58.3509 72.1066 53.888C71.7735 52.7556 71.3739 51.4567 70.9742 49.9246L74.3047 47.3934C77.9684 44.7623 79.9334 43.3301 79.9334 39.9996C79.9334 36.669 77.9684 35.3701 74.3047 32.5391Z"/><path class="lp-badge-tick" d="M34.5382 57.5181C34.0879 57.4992 33.6462 57.3891 33.2397 57.1944C32.8332 56.9998 32.4705 56.7247 32.1735 56.3858L22.3483 45.4282C21.7609 44.7657 21.4607 43.897 21.5138 43.0132C21.5669 42.1294 21.9689 41.3029 22.6314 40.7155C23.2939 40.1281 24.1626 39.8279 25.0464 39.881C25.9302 39.9341 26.7567 40.3361 27.3442 40.9986L34.738 49.3583L55.8204 28.842C56.1241 28.4983 56.4955 28.2211 56.9114 28.0276C57.3272 27.8341 57.7786 27.7286 58.2371 27.7177C58.6956 27.7068 59.1515 27.7908 59.576 27.9642C60.0006 28.1377 60.3848 28.397 60.7045 28.7259C61.0242 29.0548 61.2725 29.4462 61.4339 29.8755C61.5952 30.3048 61.6662 30.7629 61.6423 31.2209C61.6184 31.6789 61.5001 32.1271 61.295 32.5373C61.0898 32.9475 60.8021 33.3109 60.4499 33.6047L36.8695 56.6522C36.2334 57.2311 35.3979 57.5414 34.5382 57.5181Z"/></svg>
+      <h2 class="lp-h3" id="pce-success-title">Đăng ký thành công!</h2>
+      <p class="lp-body">Đơn vị triển khai sẽ sớm gửi đến bạn thông tin chi tiết về lộ trình thực nghiệm. Vui lòng kiểm tra email thường xuyên để không bỏ lỡ thông tin quan trọng từ <strong>eta@talentconnectplus.edu.vn</strong>.</p>
+      <p class="lp-modal__note">Lưu ý: Hệ thống sẽ ghi nhận kết quả của lần đăng ký mới nhất của bạn.</p>
+      <a class="lp-btn" href="index.html"><span class="lp-btn__label"><span>Về trang chủ</span></span></a>
+    </div>
+  </dialog>
+
+  <!-- Success · other schools -->
+  <dialog class="lp-modal" id="reg-success-other" aria-labelledby="other-success-title">
+    <div class="lp-modal__body">
+      <div class="lp-confetti" aria-hidden="true"></div>
+      <button class="lp-modal__close" type="button" data-close aria-label="Đóng"><svg class="lucide lucide-x" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      <svg class="lp-modal__badge" viewBox="0 0 80 80" width="80" height="80" aria-hidden="true"><path class="lp-badge-shape" fill="currentColor" d="M74.3047 32.5391L70.9742 30.0079C71.4072 28.4758 71.7735 27.1769 72.1066 26.0445C73.4388 21.5816 74.1715 19.117 72.3397 16.5857C70.5079 14.0545 68.01 13.9546 63.2806 13.8214H59.1507C58.5845 12.3559 58.1515 11.057 57.7519 9.95794C56.2198 5.5616 55.3539 3.29682 52.3564 2.16443C49.3589 1.03204 47.2606 2.63071 43.3972 5.29515L40.0666 7.59324L36.7361 5.36177C33.3056 2.66401 30.7744 0.998734 27.7435 1.9979C24.7127 2.99707 23.9134 5.32846 22.348 9.7581C21.9484 10.8572 21.4821 12.1561 20.9492 13.6549L16.6528 13.7881C11.99 13.7881 9.42548 13.9546 7.59367 16.4858C5.76186 19.0171 6.66112 21.4817 7.92673 25.9779C8.25978 27.1103 8.65945 28.4092 9.05912 29.9413L5.72856 32.4725C2.09825 35.2702 0 36.8355 0 39.9996C0 43.1636 2.03164 44.6957 5.72856 47.5266L9.05912 50.0579C8.65945 51.5899 8.25978 52.8888 7.92673 54.0212C6.5945 58.4842 5.86178 60.9488 7.69359 63.48C9.5254 66.0112 12.1232 66.0778 16.7527 66.2111H20.8493C21.4155 67.6765 21.8485 68.9754 22.2481 70.0745C23.8135 74.4708 24.6461 76.7356 27.6436 77.868C30.6411 79.0004 32.7394 77.4017 36.6028 74.7373L39.9334 72.4392L43.2639 74.6707C45.3182 76.4688 47.8536 77.6266 50.5579 78.0012C51.1584 77.995 51.7542 77.8938 52.3231 77.7015C55.3206 76.7356 56.1532 74.3709 57.7186 69.9413C58.1182 68.8422 58.5512 67.5433 59.1174 66.0778H63.2473C67.9101 66.0778 70.4746 65.9113 72.3064 63.3468C74.1382 60.7823 73.4388 58.3509 72.1066 53.888C71.7735 52.7556 71.3739 51.4567 70.9742 49.9246L74.3047 47.3934C77.9684 44.7623 79.9334 43.3301 79.9334 39.9996C79.9334 36.669 77.9684 35.3701 74.3047 32.5391Z"/><path class="lp-badge-tick" d="M34.5382 57.5181C34.0879 57.4992 33.6462 57.3891 33.2397 57.1944C32.8332 56.9998 32.4705 56.7247 32.1735 56.3858L22.3483 45.4282C21.7609 44.7657 21.4607 43.897 21.5138 43.0132C21.5669 42.1294 21.9689 41.3029 22.6314 40.7155C23.2939 40.1281 24.1626 39.8279 25.0464 39.881C25.9302 39.9341 26.7567 40.3361 27.3442 40.9986L34.738 49.3583L55.8204 28.842C56.1241 28.4983 56.4955 28.2211 56.9114 28.0276C57.3272 27.8341 57.7786 27.7286 58.2371 27.7177C58.6956 27.7068 59.1515 27.7908 59.576 27.9642C60.0006 28.1377 60.3848 28.397 60.7045 28.7259C61.0242 29.0548 61.2725 29.4462 61.4339 29.8755C61.5952 30.3048 61.6662 30.7629 61.6423 31.2209C61.6184 31.6789 61.5001 32.1271 61.295 32.5373C61.0898 32.9475 60.8021 33.3109 60.4499 33.6047L36.8695 56.6522C36.2334 57.2311 35.3979 57.5414 34.5382 57.5181Z"/></svg>
+      <h2 class="lp-h3" id="other-success-title">Cảm ơn bạn đã quan tâm đến ETA</h2>
+      <p class="lp-body">Hiện tại chương trình chỉ dành riêng cho sinh viên đang học môn Professional Careers &amp; Employability (thuộc chương trình cử nhân tại Western Sydney Việt Nam và Global Pathway). Thông tin của bạn đã được ghi nhận — Ban tổ chức sẽ liên hệ khi có chương trình tương tự hoặc khi ETA mở rộng cho các đối tượng khác.</p>
+      <p class="lp-small lp-reg__support">Cần hỗ trợ? Gọi hotline <a class="lp-link" href="tel:0866654854">0866 654 854</a> hoặc nhắn <a class="lp-link" href="#">fanpage Externship</a>.</p>
+      <a class="lp-btn" href="index.html"><span class="lp-btn__label"><span>Về trang chủ</span></span></a>
+    </div>
+  </dialog>
+
+  <!-- ===== Footer (shared) ===== -->
+  <footer class="lp-footer">
+    <img class="lp-footer__compass" src="assets/img/compass-footer.svg" alt="" aria-hidden="true" data-rotate-scroll="0.04" loading="lazy">
+    <div class="lp-container lp-footer__grid">
+      <div>
+        <img class="lp-footer__logo" src="assets/img/logo.svg" alt="Externship Talent Accelerator" width="186" height="48" loading="lazy">
+        <div class="lp-footer__by">Đơn vị triển khai<span class="lp-footer__logos"><img src="assets/img/logo-tcp-dark.svg" alt="Talent Connect Plus" width="150" height="32" loading="lazy"><img src="assets/img/logo-voco.svg" alt="VOCO Center" width="36" height="36" loading="lazy"></span></div>
+      </div>
+      <div>
+        <h2>Externship Talent Accelerator — ETA</h2>
+        <p>Là chương trình Thực nghiệm với doanh nghiệp được triển khai bởi <a href="https://talentconnectplus.edu.vn/" target="_blank" rel="noopener">Talent Connect Plus</a> &amp; <a href="https://www.voco-center.com/" target="_blank" rel="noopener">VOCO Center</a>, mang đến cơ hội trải nghiệm thực tế trong môi trường doanh nghiệp, giúp sinh viên nâng cao năng lực và tăng sức cạnh tranh trên thị trường lao động.</p>
+      </div>
+      <div>
+        <h2>Theo dõi chúng tôi</h2>
+        <div class="lp-footer__social">
+          <a href="#" aria-label="Facebook"><img src="assets/img/ic-facebook.svg" alt="" width="20" height="20"></a>
+          <a href="#" aria-label="LinkedIn"><img src="assets/img/ic-linkedin.svg" alt="" width="20" height="20"></a>
+        </div>
+        <div class="lp-footer__links">
+          <a href="mailto:eta@talentconnectplus.edu.vn"><svg class="lucide lucide-mail" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>eta@talentconnectplus.edu.vn</a>
+          <a href="tel:0857289977"><svg class="lucide lucide-phone" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>0857 289 977</a>
+        </div>
+      </div>
+    </div>
+    <div class="lp-footer__bottom">
+      <div class="lp-container lp-footer__bottom-inner">
+        <span>© 2026 Externship Talent Accelerator</span>
+        <nav class="lp-footer__legal" aria-label="Chính sách và điều khoản">
+          <a href="https://talentconnectplus.edu.vn/chinh-sach-bao-mat/" target="_blank" rel="noopener">Chính sách bảo mật</a>
+          <a href="https://talentconnectplus.edu.vn/dieu-khoan-su-dung/" target="_blank" rel="noopener">Điều khoản sử dụng</a>
+        </nav>
+        <button class="lp-to-top" type="button" data-to-top>Về đầu trang <svg class="lucide lucide-arrow-up" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

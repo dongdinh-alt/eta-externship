@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="26 2 224 130" width="224" height="130" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ESI, the AI assistant: robot head (same flat style as the site art: black outline, blue / white / orange) -->
+  <style>
+    .eye { transform-box: fill-box; transform-origin: center; animation: blink 4.8s ease-in-out infinite; }
+    .dot { opacity: 0; transform-box: fill-box; transform-origin: center; animation: dot 2.4s ease-in-out infinite; }
+    .d2 { animation-name: dot2; }
+    .d3 { animation-name: dot3; }
+    @keyframes blink { 0%, 92%, 100% { transform: none; } 96% { transform: scaleY(.12); } }
+    @keyframes dot  { 0%, 5% { opacity: 0; transform: scale(.4); } 15%, 75% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: none; } }
+    @keyframes dot2 { 0%, 20% { opacity: 0; transform: scale(.4); } 30%, 75% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: none; } }
+    @keyframes dot3 { 0%, 35% { opacity: 0; transform: scale(.4); } 45%, 75% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .eye, .dot { animation: none; } .dot { opacity: 1; } }
+  </style>
+  <!-- antenna -->
+  <path d="M106 42V27"/>
+  <circle cx="106" cy="18" r="8" fill="#f2552c"/>
+  <!-- headphones + head -->
+  <rect x="31" y="66" width="22" height="38" rx="10" fill="#f2552c"/>
+  <rect x="159" y="66" width="22" height="38" rx="10" fill="#f2552c"/>
+  <rect x="44" y="41" width="124" height="86" rx="40" fill="#fff"/>
+  <!-- visor -->
+  <rect x="59" y="57" width="94" height="55" rx="26" fill="#0a0e49"/>
+  <path class="eye" d="M77 84c2.5-9 13.5-9 16 0" stroke="#c9d9ff" stroke-width="5"/>
+  <path class="eye" d="M119 84c2.5-9 13.5-9 16 0" stroke="#c9d9ff" stroke-width="5"/>
+  <path d="M99 95c4 5 10 5 14 0" stroke="#c9d9ff" stroke-width="4"/>
+  <!-- speech bubble with typing dots -->
+  <path d="M192 6h38c8 0 14 6 14 14v18c0 8-6 14-14 14h-31l-17 13 4-15c-5-2-8-6-8-12V20c0-8 6-14 14-14z" fill="#fff"/>
+  <circle class="dot d1" cx="197" cy="29" r="4.5" fill="#4e7fff" stroke="none"/>
+  <circle class="dot d2" cx="211" cy="29" r="4.5" fill="#4e7fff" stroke="none"/>
+  <circle class="dot d3" cx="225" cy="29" r="4.5" fill="#4e7fff" stroke="none"/>
+</svg>

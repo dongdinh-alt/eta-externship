@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/dang-ky",
+      "destination": "/register?state=open",
+      "permanent": false
+    },
+    {
+      "source": "/dang-ky-dong",
+      "destination": "/register?state=closed",
+      "permanent": false
+    }
+  ]
+}
